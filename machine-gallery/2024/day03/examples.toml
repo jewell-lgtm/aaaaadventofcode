@@ -1,0 +1,12 @@
+# Examples for `aoc test`. Edit freely: fix expected values, add args, add more [[example]] blocks.
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = "161"
+part2 = ""
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = ""
+part2 = "48"
+auto = true
