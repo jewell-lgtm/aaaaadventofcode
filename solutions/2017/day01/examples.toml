@@ -1,0 +1,54 @@
+# Examples for `aoc test`. Edit freely: fix expected values, add args, add more [[example]] blocks.
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = "3"
+part2 = ""
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = "4"
+part2 = ""
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = "0"
+part2 = ""
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = "9"
+part2 = ""
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = ""
+part2 = "6"
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = ""
+part2 = "0"
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = ""
+part2 = "4"
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = ""
+part2 = "12"
+auto = true
+
+[[example]]
+input = "examples/removed-from-history.txt"
+part1 = ""
+part2 = "4"
+auto = true
