@@ -1,7 +1,9 @@
 #lang racket
 ;; Monkey Math: each job is a number or a (op left right) list in a hash; `eval-job`
 ;; recurses with `match`. Racket's exact rationals mean "/" is always exact.
-(provide solve parse eval-job)
+(provide solve
+         parse
+         eval-job)
 
 (define (parse input)
   (for/hash ([line (string-split input "\n")])
@@ -16,4 +18,5 @@
     [(? number? n) n]
     [(list op a b) ((hash-ref ops op) (eval-job jobs a) (eval-job jobs b))]))
 
-(define (solve input) (eval-job (parse input) "root"))
+(define (solve input)
+  (eval-job (parse input) "root"))

@@ -5,7 +5,8 @@
 
 parse(Input) -> [binary_to_integer(L) || L <- aoc:lines(Input)].
 
-pair_product([], _Target) -> undefined;
+pair_product([], _Target) ->
+    undefined;
 pair_product([X | Rest], Target) ->
     case lists:member(Target - X, Rest) of
         true -> X * (Target - X);

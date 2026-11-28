@@ -3,8 +3,8 @@
 --   check: `div` 3 in part 1, `mod` the product of all divisors in part 2.
 module Part1 (solve, Monkey (..), parse, monkeyBusiness) where
 
-import Data.List (sortOn)
 import qualified Data.IntMap.Strict as IM
+import Data.List (sortOn)
 import Data.Ord (Down (..))
 
 data Monkey = Monkey {operation :: Int -> Int, divisor :: Int, onTrue :: Int, onFalse :: Int}

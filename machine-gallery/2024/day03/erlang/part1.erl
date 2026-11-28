@@ -4,5 +4,7 @@
 -export([solve/1]).
 
 solve(Input) ->
-    {match, Pairs} = re:run(Input, <<"mul\\((\\d{1,3}),(\\d{1,3})\\)">>, [global, {capture, all_but_first, binary}]),
+    {match, Pairs} = re:run(Input, <<"mul\\((\\d{1,3}),(\\d{1,3})\\)">>, [
+        global, {capture, all_but_first, binary}
+    ]),
     lists:sum([binary_to_integer(A) * binary_to_integer(B) || [A, B] <- Pairs]).

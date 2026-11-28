@@ -8,7 +8,7 @@ let arrangements springs groups =
   (* Can a run of [len] damaged springs start at [i]? It needs no '.', then a non-'#' after. *)
   let fits i len =
     i + len <= n
-    && not (String.contains (String.sub springs i len) '.')
+    && (not (String.contains (String.sub springs i len) '.'))
     && (i + len = n || springs.[i + len] <> '#')
   in
   let memo = Hashtbl.create 256 in
@@ -17,10 +17,16 @@ let arrangements springs groups =
     | Some v -> v
     | None ->
         let operational () = count (i + 1) j in
-        let damaged () = if j < m && fits i groups.(j) then count (i + groups.(j) + 1) (j + 1) else 0 in
+        let damaged () =
+          if j < m && fits i groups.(j) then count (i + groups.(j) + 1) (j + 1) else 0
+        in
         let v =
           if i >= n then if j = m then 1 else 0
-          else match springs.[i] with '.' -> operational () | '#' -> damaged () | _ -> operational () + damaged ()
+          else
+            match springs.[i] with
+            | '.' -> operational ()
+            | '#' -> damaged ()
+            | _ -> operational () + damaged ()
         in
         Hashtbl.add memo (i, j) v;
         v
@@ -33,7 +39,9 @@ let parse_line line =
 
 let total ~unfold input =
   String.trim input |> String.split_on_char '\n' |> List.map parse_line
-  |> List.map (fun (s, g) -> let s, g = unfold s g in arrangements s g)
+  |> List.map (fun (s, g) ->
+      let s, g = unfold s g in
+      arrangements s g)
   |> List.fold_left ( + ) 0
 
 let solve input = total ~unfold:(fun s g -> (s, g)) input |> string_of_int

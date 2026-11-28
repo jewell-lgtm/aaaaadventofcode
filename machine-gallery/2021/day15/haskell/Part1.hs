@@ -32,8 +32,13 @@ lowestRisk cave = go (S.singleton (0, (0, 0))) (M.singleton (0, 0) 0)
           where
             d' = d + risk cave p
     neighbours (r, c) =
-      [ (r', c') | (r', c') <- [(r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)],
-        r' >= 0, c' >= 0, r' < rows cave, c' < cols cave ]
+      [ (r', c')
+      | (r', c') <- [(r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)]
+      , r' >= 0
+      , c' >= 0
+      , r' < rows cave
+      , c' < cols cave
+      ]
 
 solve :: String -> String
 solve = show . lowestRisk . parse

@@ -15,7 +15,8 @@ spread steps input = maximum counts - minimum counts
       M.fromListWith (+) $
         concat
           [ maybe [(p, n)] (\c -> [((a, c), n), ((c, b), n)]) (M.lookup p rules)
-          | (p@(a, b), n) <- M.toList pairs ]
+          | (p@(a, b), n) <- M.toList pairs
+          ]
     final = iterate step start !! steps
     counts = M.elems $ M.fromListWith (+) ((last template, 1) : [(a, n) | ((a, _), n) <- M.toList final])
 

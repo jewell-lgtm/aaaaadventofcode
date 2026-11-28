@@ -5,7 +5,8 @@
 (provide solve)
 
 (define (solve input)
-  (monkey-business input 10000
+  (monkey-business input
+                   10000
                    (λ (monkeys)
                      (define m (apply * (map monkey-divisor monkeys)))
                      (λ (w) (modulo w m)))))

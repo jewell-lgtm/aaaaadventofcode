@@ -3,7 +3,10 @@
 ;; hash of best distances. A cave is a struct holding its size and a risk function, so
 ;; part 2's 5x5 tiling is a new function rather than a bigger grid.
 (require data/heap)
-(provide solve (struct-out cave) parse lowest-risk)
+(provide solve
+         (struct-out cave)
+         parse
+         lowest-risk)
 
 (struct cave (rows cols risk))
 
@@ -24,7 +27,8 @@
     (cond
       [(and (= r (sub1 rows)) (= c (sub1 cols))) d]
       [else
-       (for ([n (in-list (list (list (sub1 r) c) (list (add1 r) c) (list r (sub1 c)) (list r (add1 c))))])
+       (for ([n (in-list
+                 (list (list (sub1 r) c) (list (add1 r) c) (list r (sub1 c)) (list r (add1 c))))])
          (match-define (list nr nc) n)
          (when (and (< -1 nr rows) (< -1 nc cols))
            (define nd (+ d (risk nr nc)))
@@ -33,4 +37,5 @@
              (heap-add! queue (vector nd nr nc)))))
        (loop)])))
 
-(define (solve input) (lowest-risk (parse input)))
+(define (solve input)
+  (lowest-risk (parse input)))

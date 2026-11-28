@@ -6,5 +6,6 @@
   "build": "dune build --root . --profile release --display quiet ./main.exe",
   "run": "./_build/default/main.exe",
   "caches": { "/home/opam/.cache/dune": "dune" },
-  "ignore": ["_build/"]
+  "ignore": ["_build/"],
+  "format": "ocamlformat --name \"/etc/aoc-ocamlformat/$AOC_FILE\" -"
 }

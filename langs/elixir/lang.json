@@ -5,5 +5,6 @@
   "solution": { "1": "part1.ex", "2": "part2.ex" },
   "build": "[ -f .build/ok ] && [ -z \"$(find . -maxdepth 1 -name '*.ex' -newer .build/ok)\" ] || { rm -rf .build && mkdir -p .build && elixirc --ignore-module-conflict -o .build *.ex && touch .build/ok; }",
   "run": "elixir -pa .build -e Main.main",
-  "ignore": [".build/"]
+  "ignore": [".build/"],
+  "format": "mix format --stdin-filename \"$AOC_FILE\" -"
 }

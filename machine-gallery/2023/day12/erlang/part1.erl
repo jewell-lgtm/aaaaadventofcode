@@ -12,16 +12,21 @@ arrangements(Springs, Groups) ->
 count(Springs, Groups, Memo) ->
     Key = {byte_size(Springs), length(Groups)},
     case Memo of
-        #{Key := N} -> {N, Memo};
+        #{Key := N} ->
+            {N, Memo};
         _ ->
             {N, Memo1} = step(Springs, Groups, Memo),
             {N, Memo1#{Key => N}}
     end.
 
-step(<<>>, [], Memo) -> {1, Memo};
-step(<<>>, _, Memo) -> {0, Memo};
-step(<<$., Rest/binary>>, Groups, Memo) -> count(Rest, Groups, Memo);
-step(<<$#, _/binary>> = S, Groups, Memo) -> damaged(S, Groups, Memo);
+step(<<>>, [], Memo) ->
+    {1, Memo};
+step(<<>>, _, Memo) ->
+    {0, Memo};
+step(<<$., Rest/binary>>, Groups, Memo) ->
+    count(Rest, Groups, Memo);
+step(<<$#, _/binary>> = S, Groups, Memo) ->
+    damaged(S, Groups, Memo);
 step(<<$?, Rest/binary>> = S, Groups, Memo) ->
     {A, Memo1} = count(Rest, Groups, Memo),
     {B, Memo2} = damaged(S, Groups, Memo1),
@@ -36,9 +41,11 @@ damaged(S, [G | Groups], Memo) ->
                 {nomatch, <<Sep, Rest/binary>>} when Sep =/= $# -> count(Rest, Groups, Memo);
                 _ -> {0, Memo}
             end;
-        _ -> {0, Memo}
+        _ ->
+            {0, Memo}
     end;
-damaged(_S, [], Memo) -> {0, Memo}.
+damaged(_S, [], Memo) ->
+    {0, Memo}.
 
 parse_line(Line) ->
     [Springs, Groups] = binary:split(Line, <<" ">>),

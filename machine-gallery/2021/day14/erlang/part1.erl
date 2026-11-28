@@ -10,8 +10,8 @@ spread(Input, Steps) ->
     Letters = binary_to_list(Template),
     Start = count([{{A, B}, 1} || {A, B} <- lists:zip(lists:droplast(Letters), tl(Letters))]),
     Step = fun(_, Pairs) ->
-               count(lists:append([expand(P, N, Rules) || P := N <- Pairs]))
-           end,
+        count(lists:append([expand(P, N, Rules) || P := N <- Pairs]))
+    end,
     Final = lists:foldl(Step, Start, lists:seq(1, Steps)),
     Counts = maps:values(count([{lists:last(Letters), 1} | [{A, N} || {A, _} := N <- Final]])),
     lists:max(Counts) - lists:min(Counts).
@@ -22,6 +22,7 @@ expand({A, B} = Pair, N, Rules) ->
         _ -> [{Pair, N}]
     end.
 
-count(KVs) -> lists:foldl(fun({K, N}, M) -> maps:update_with(K, fun(X) -> X + N end, N, M) end, #{}, KVs).
+count(KVs) ->
+    lists:foldl(fun({K, N}, M) -> maps:update_with(K, fun(X) -> X + N end, N, M) end, #{}, KVs).
 
 solve(Input) -> spread(Input, 10).

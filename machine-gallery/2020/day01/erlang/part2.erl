@@ -2,7 +2,8 @@
 -module(part2).
 -export([solve/1]).
 
-triple_product([], _Target) -> undefined;
+triple_product([], _Target) ->
+    undefined;
 triple_product([X | Rest], Target) ->
     case part1:pair_product(Rest, Target - X) of
         undefined -> triple_product(Rest, Target);

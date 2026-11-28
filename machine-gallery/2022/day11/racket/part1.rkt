@@ -2,7 +2,9 @@
 ;; Monkey in the Middle: `match` with regexp patterns pulls each block apart into a
 ;; struct whose op is a closure; rounds for/fold over an immutable hash of held items.
 ;; `relief` is quotient by 3 here, modulo the product of divisors in part 2.
-(provide solve (struct-out monkey) monkey-business)
+(provide solve
+         (struct-out monkey)
+         monkey-business)
 
 (struct monkey (items op divisor on-true on-false))
 
@@ -19,7 +21,9 @@
                [("*" "old") (λ (x) (* x x))]
                [("*" n) (λ (x) (* x (string->number n)))]
                [("+" n) (λ (x) (+ x (string->number n)))])
-             (string->number div) (string->number t) (string->number f))]))
+             (string->number div)
+             (string->number t)
+             (string->number f))]))
 
 (define (monkey-business input rounds relief)
   (define monkeys (list->vector (map parse-monkey (string-split input "\n\n"))))
@@ -33,10 +37,16 @@
             (define target (if (zero? (modulo worry divisor)) on-true on-false))
             (hash-update held target (λ (l) (append l (list worry)))))
           (hash-update seen i (λ (n) (+ n (length items))) 0)))
-  (define start (cons (for/hash ([(m i) (in-indexed monkeys)]) (values i (monkey-items m))) (hash)))
+  (define start
+    (cons (for/hash ([(m i) (in-indexed monkeys)])
+            (values i (monkey-items m)))
+          (hash)))
   (define final
-    (for*/fold ([state start]) ([_ (in-range rounds)] [i (in-range (vector-length monkeys))])
+    (for*/fold ([state start])
+               ([_ (in-range rounds)]
+                [i (in-range (vector-length monkeys))])
       (turn i state)))
   (apply * (take (sort (hash-values (cdr final)) >) 2)))
 
-(define (solve input) (monkey-business input 20 (λ (_) (λ (w) (quotient w 3)))))
+(define (solve input)
+  (monkey-business input 20 (λ (_) (λ (w) (quotient w 3)))))

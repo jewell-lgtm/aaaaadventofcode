@@ -4,9 +4,13 @@
 let card_order ~joker = if joker then "J23456789TQKA" else "23456789TJQKA"
 
 let group_sizes cards =
-  cards |> List.sort compare |> List.fold_left (fun acc c ->
-      match acc with (c', n) :: rest when c = c' -> (c, n + 1) :: rest | _ -> (c, 1) :: acc) []
-  |> List.map snd |> List.sort (Fun.flip compare)
+  cards |> List.sort compare
+  |> List.fold_left
+       (fun acc c ->
+         match acc with (c', n) :: rest when c = c' -> (c, n + 1) :: rest | _ -> (c, 1) :: acc)
+       []
+  |> List.map snd
+  |> List.sort (Fun.flip compare)
 
 let hand_type ~joker cards =
   let jokers = if joker then List.length (List.filter (( = ) 'J') cards) else 0 in

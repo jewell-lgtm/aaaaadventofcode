@@ -11,7 +11,8 @@ solve(Input) ->
         false -> solve_for(Jobs, B, part1:eval(Jobs, A))
     end.
 
-humn(_Jobs, <<"humn">>) -> true;
+humn(_Jobs, <<"humn">>) ->
+    true;
 humn(Jobs, Name) ->
     case maps:get(Name, Jobs) of
         {_, A, B} -> humn(Jobs, A) orelse humn(Jobs, B);
@@ -19,7 +20,8 @@ humn(Jobs, Name) ->
     end.
 
 %% The value humn must take for Name to evaluate to Target.
-solve_for(_Jobs, <<"humn">>, Target) -> Target;
+solve_for(_Jobs, <<"humn">>, Target) ->
+    Target;
 solve_for(Jobs, Name, Target) ->
     {Op, A, B} = maps:get(Name, Jobs),
     case humn(Jobs, A) of

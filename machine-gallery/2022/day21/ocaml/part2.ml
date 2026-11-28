@@ -4,7 +4,10 @@ open Part1
 
 let rec depends_on_humn jobs name =
   name = "humn"
-  || match SMap.find name jobs with Num _ -> false | Op (_, a, b) -> depends_on_humn jobs a || depends_on_humn jobs b
+  ||
+  match SMap.find name jobs with
+  | Num _ -> false
+  | Op (_, a, b) -> depends_on_humn jobs a || depends_on_humn jobs b
 
 (* Value humn must take for [name] to evaluate to [target]. *)
 let rec solve_for jobs name target =
@@ -14,10 +17,20 @@ let rec solve_for jobs name target =
     | Num _ -> failwith "constant has no unknown"
     | Op (op, a, b) when depends_on_humn jobs a ->
         let v = eval jobs b in
-        solve_for jobs a (match op with '+' -> target - v | '-' -> target + v | '*' -> target / v | _ -> target * v)
+        solve_for jobs a
+          (match op with
+          | '+' -> target - v
+          | '-' -> target + v
+          | '*' -> target / v
+          | _ -> target * v)
     | Op (op, a, b) ->
         let v = eval jobs a in
-        solve_for jobs b (match op with '+' -> target - v | '-' -> v - target | '*' -> target / v | _ -> v / target)
+        solve_for jobs b
+          (match op with
+          | '+' -> target - v
+          | '-' -> v - target
+          | '*' -> target / v
+          | _ -> v / target)
 
 let solve input =
   let jobs = parse input in

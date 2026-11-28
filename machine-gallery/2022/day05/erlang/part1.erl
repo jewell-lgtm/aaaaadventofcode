@@ -27,8 +27,11 @@ apply_move(Crane, {N, From, To}, Stacks) ->
 
 run(Input, Crane) ->
     [Drawing, Moves] = binary:split(Input, <<"\n\n">>),
-    Final = lists:foldl(fun(M, S) -> apply_move(Crane, M, S) end, parse_stacks(Drawing),
-                        [parse_move(L) || L <- aoc:lines(Moves)]),
+    Final = lists:foldl(
+        fun(M, S) -> apply_move(Crane, M, S) end,
+        parse_stacks(Drawing),
+        [parse_move(L) || L <- aoc:lines(Moves)]
+    ),
     [Top || {_, [Top | _]} <- lists:sort(maps:to_list(Final))].
 
 solve(Input) -> run(Input, fun lists:reverse/1).

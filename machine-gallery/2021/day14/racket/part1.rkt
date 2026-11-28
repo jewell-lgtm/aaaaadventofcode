@@ -2,7 +2,8 @@
 ;; Extended Polymerization: never build the polymer. Count adjacent pairs in an
 ;; immutable hash; each step, pair (a . b) with rule c becomes (a . c) and (c . b).
 ;; Element counts = first letter of every pair, plus the template's last letter.
-(provide solve spread)
+(provide solve
+         spread)
 
 (define (tally kvs)
   (for/fold ([h (hash)]) ([kv (in-list kvs)])
@@ -22,12 +23,16 @@
                                        [c (list (cons (car pair) c) (cons c (cdr pair)))]))])
              (cons new n))))
   (define final
-    (for/fold ([pairs (tally (for/list ([a letters] [b (cdr letters)]) (cons (cons a b) 1)))])
+    (for/fold ([pairs (tally (for/list ([a letters]
+                                        [b (cdr letters)])
+                               (cons (cons a b) 1)))])
               ([_ (in-range steps)])
       (step pairs)))
   (define counts
     (hash-values (tally (cons (cons (last letters) 1)
-                              (for/list ([(pair n) (in-hash final)]) (cons (car pair) n))))))
+                              (for/list ([(pair n) (in-hash final)])
+                                (cons (car pair) n))))))
   (- (apply max counts) (apply min counts)))
 
-(define (solve input) (spread input 10))
+(define (solve input)
+  (spread input 10))

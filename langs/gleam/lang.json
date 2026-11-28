@@ -5,5 +5,6 @@
   "solution": { "1": "src/part1.gleam", "2": "src/part2.gleam" },
   "build": "gleam build --no-print-progress",
   "run": "erl -noshell -pa build/dev/erlang/*/ebin -eval 'main:main(), halt().'",
-  "ignore": ["build/"]
+  "ignore": ["build/"],
+  "format": "gleam format --stdin"
 }

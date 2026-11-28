@@ -12,5 +12,6 @@
   "run": ".build/main",
   "ignore": [
     ".build/"
-  ]
+  ],
+  "format": "fourmolu -q --config /etc/aoc-fourmolu.yaml --no-cabal --stdin-input-file \"$AOC_FILE\""
 }

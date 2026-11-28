@@ -13,12 +13,15 @@ let parse_job line =
         | [ n ] -> Num (int_of_string n)
         | _ -> failwith line ))
 
-let parse input = String.trim input |> String.split_on_char '\n' |> List.map parse_job |> SMap.of_list
+let parse input =
+  String.trim input |> String.split_on_char '\n' |> List.map parse_job |> SMap.of_list
 
 let apply op a b =
   match op with '+' -> a + b | '-' -> a - b | '*' -> a * b | '/' -> a / b | _ -> failwith "op"
 
 let rec eval jobs name =
-  match SMap.find name jobs with Num n -> n | Op (op, a, b) -> apply op (eval jobs a) (eval jobs b)
+  match SMap.find name jobs with
+  | Num n -> n
+  | Op (op, a, b) -> apply op (eval jobs a) (eval jobs b)
 
 let solve input = eval (parse input) "root" |> string_of_int

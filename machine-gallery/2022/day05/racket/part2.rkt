@@ -3,4 +3,5 @@
 (require "part1.rkt")
 (provide solve)
 
-(define (solve input) (run input identity))
+(define (solve input)
+  (run input identity))

@@ -38,7 +38,9 @@ let lowest_risk cave =
     let ((d, pos) as top) = Queue.min_elt queue in
     if pos = goal then d
     else
-      let queue, best = List.fold_left (relax d) (Queue.remove top queue, best) (neighbours cave pos) in
+      let queue, best =
+        List.fold_left (relax d) (Queue.remove top queue, best) (neighbours cave pos)
+      in
       go queue best
   in
   go (Queue.singleton (0, (0, 0))) (PosMap.singleton (0, 0) 0)

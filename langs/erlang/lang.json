@@ -12,5 +12,6 @@
   "run": "erl -noshell -pa .build -s main main",
   "ignore": [
     ".build/"
-  ]
+  ],
+  "format": "erlfmt -"
 }

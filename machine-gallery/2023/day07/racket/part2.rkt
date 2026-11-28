@@ -3,4 +3,5 @@
 (require "part1.rkt")
 (provide solve)
 
-(define (solve input) (winnings input #t))
+(define (solve input)
+  (winnings input #t))

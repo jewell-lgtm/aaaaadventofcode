@@ -2,7 +2,11 @@
 ;; Hill Climbing: level-by-level BFS over immutable sets; for*/set builds each new
 ;; frontier with the step rule as a #:when clause. `can-step?` and `goal?` are
 ;; arguments, so part 2 runs the same search backwards from E.
-(provide solve parse height find-char bfs)
+(provide solve
+         parse
+         height
+         find-char
+         bfs)
 
 ;; grid: hash of (cons row col) -> char
 (define (parse input)
@@ -17,17 +21,23 @@
     [ch (char->integer ch)]))
 
 (define (find-char grid ch)
-  (for/first ([(pos x) (in-hash grid)] #:when (char=? x ch)) pos))
+  (for/first ([(pos x) (in-hash grid)]
+              #:when (char=? x ch))
+    pos))
 
 (define (neighbours pos)
   (match-define (cons r c) pos)
   (list (cons (sub1 r) c) (cons (add1 r) c) (cons r (sub1 c)) (cons r (add1 c))))
 
 (define (bfs grid start can-step? goal?)
-  (let loop ([frontier (set start)] [seen (set start)] [steps 0])
+  (let loop ([frontier (set start)]
+             [seen (set start)]
+             [steps 0])
     (cond
       [(set-empty? frontier) #f]
-      [(for/or ([p (in-set frontier)]) (goal? p)) steps]
+      [(for/or ([p (in-set frontier)])
+         (goal? p))
+       steps]
       [else
        (define next
          (for*/set ([p (in-set frontier)]

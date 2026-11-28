@@ -5,7 +5,10 @@
 
 (define (tile cv)
   (match-define (cave h w risk) cv)
-  (cave (* 5 h) (* 5 w)
-        (λ (r c) (add1 (modulo (+ (risk (modulo r h) (modulo c w)) (quotient r h) (quotient c w) -1) 9)))))
+  (cave (* 5 h)
+        (* 5 w)
+        (λ (r c)
+          (add1 (modulo (+ (risk (modulo r h) (modulo c w)) (quotient r h) (quotient c w) -1) 9)))))
 
-(define (solve input) (lowest-risk (tile (parse input))))
+(define (solve input)
+  (lowest-risk (tile (parse input))))

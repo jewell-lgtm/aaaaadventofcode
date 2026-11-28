@@ -5,7 +5,11 @@
 main() ->
     ok = io:setopts(standard_io, [binary]),
     Input = read_all([]),
-    Solver = case os:getenv("AOC_PART") of "2" -> part2; _ -> part1 end,
+    Solver =
+        case os:getenv("AOC_PART") of
+            "2" -> part2;
+            _ -> part1
+        end,
     io:format("~ts~n", [aoc:to_string(Solver:solve(Input))]),
     halt(0).
 

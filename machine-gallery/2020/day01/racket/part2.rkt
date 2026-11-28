@@ -3,4 +3,5 @@
 (require "part1.rkt")
 (provide solve)
 
-(define (solve input) (product-of-sum (parse input) 3 2020))
+(define (solve input)
+  (product-of-sum (parse input) 3 2020))
