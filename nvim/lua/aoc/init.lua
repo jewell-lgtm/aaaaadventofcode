@@ -229,6 +229,11 @@ function M.code()
     vim.cmd 'tabnew'
     tabs.code = vim.api.nvim_get_current_tabpage()
   end
+  local main = tiled(0)[1]
+  if main and vim.api.nvim_win_get_config(0).relative ~= '' then
+    pcall(vim.api.nvim_win_close, 0, false) -- a result float had focus
+    vim.api.nvim_set_current_win(main)
+  end
   if vim.api.nvim_buf_get_name(0) ~= file then
     vim.cmd.edit(esc(file))
   end
@@ -404,8 +409,8 @@ function M.submit(fargs)
             M.cli({ 'info' }, function(info)
               state.info = info
               local code = state.tabs.code
-              if valid(code) then
-                local win = vim.api.nvim_tabpage_get_win(code)
+              local win = valid(code) and tiled(code)[1]
+              if win then
                 vim.api.nvim_win_call(win, function()
                   vim.cmd.edit(esc(info.solution['2']))
                 end)
