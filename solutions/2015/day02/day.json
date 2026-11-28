@@ -3,7 +3,15 @@
   "day": 2,
   "parts": {
     "1": {
-      "submissions": []
+      "submissions": [
+        {
+          "answer": "1588178",
+          "verdict": "correct",
+          "at": "2026-11-28T23:16:36.772Z"
+        }
+      ],
+      "answer": "1588178",
+      "solvedAt": "2026-11-28T23:16:36.772Z"
     },
     "2": {
       "submissions": []
