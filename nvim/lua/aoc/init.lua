@@ -70,7 +70,11 @@ local function float(lines, title, hl)
     width = math.max(width, vim.fn.strdisplaywidth(l))
   end
   width = math.min(width + 2, math.floor(vim.o.columns * 0.8))
-  local height = math.min(#lines, math.floor(vim.o.lines * 0.7))
+  local rows = 0
+  for _, l in ipairs(lines) do
+    rows = rows + math.max(1, math.ceil(vim.fn.strdisplaywidth(l) / math.max(width - 2, 1)))
+  end
+  local height = math.min(rows, math.floor(vim.o.lines * 0.7))
   local win = vim.api.nvim_open_win(buf, true, {
     relative = 'editor',
     row = math.floor((vim.o.lines - height) / 2) - 1,
@@ -85,6 +89,10 @@ local function float(lines, title, hl)
   if hl then
     vim.wo[win].winhighlight = 'FloatBorder:' .. hl
   end
+  -- error messages are long: wrap instead of clipping at the float's edge
+  vim.wo[win].wrap = true
+  vim.wo[win].linebreak = true
+  vim.wo[win].breakindent = true
   for _, key in ipairs { 'q', '<Esc>', '<CR>' } do
     vim.keymap.set('n', key, '<cmd>close<cr>', { buffer = buf, nowait = true })
   end
