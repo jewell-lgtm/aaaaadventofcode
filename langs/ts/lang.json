@@ -10,5 +10,6 @@
     "1": "part1.ts",
     "2": "part2.ts"
   },
-  "run": "bun main.ts"
+  "run": "bun main.ts",
+  "format": "prettier --stdin-filepath \"$AOC_FILE\""
 }

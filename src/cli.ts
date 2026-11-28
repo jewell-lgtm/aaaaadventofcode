@@ -4,6 +4,7 @@ import { ArgError, parseArgs, type Args } from "./args";
 import { start } from "./commands/start";
 import { status } from "./commands/status";
 import { help } from "./commands/help";
+import { fmtCommand } from "./commands/fmt";
 import { runCommand, testCommand } from "./commands/test";
 import { langCommand, langsCommand } from "./commands/lang";
 import { session } from "./session";
@@ -40,6 +41,8 @@ async function main(argv: string[]) {
   switch (args.command) {
     case "help":
       return help();
+    case "fmt":
+      return fmtCommand(args.rest[0] ?? args.target[0]);
     case "status":
       return status(args.target[0] ? Number(args.target[0]) : undefined, now);
     case "where": {

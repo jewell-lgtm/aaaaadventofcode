@@ -27,6 +27,12 @@ export interface Lang {
   build?: string;
   /** Shell, reads stdin. */
   run: string;
+  /**
+   * Shell formatter, run in the container in the file's dir: source on stdin, formatted source on stdout,
+   * non-zero exit on failure. env AOC_FILE = the file's basename (for formatters that need the extension).
+   * Absent = no formatter for this language (source returned unchanged).
+   */
+  format?: string;
   /** Container path → named volume suffix, for package/build caches. */
   caches?: Record<string, string>;
   /** Paths (relative to lang dir) to gitignore: build outputs. */

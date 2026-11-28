@@ -12,5 +12,6 @@
   "run": "python3 main.py",
   "ignore": [
     "__pycache__/"
-  ]
+  ],
+  "format": "ruff check --select I --fix --quiet --stdin-filename \"$AOC_FILE\" - | ruff format --quiet --stdin-filename \"$AOC_FILE\" -"
 }

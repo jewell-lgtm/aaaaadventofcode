@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "fs";
 import { join, relative } from "path";
 import { LANGS_DIR, type Lang } from "./langs";
 import { ROOT, type Part } from "./store";
-import { c, say } from "./ui";
+import { c, progress } from "./ui";
 
 export interface RunEnv {
   part: Part;
@@ -72,10 +72,10 @@ async function ensureContainer(lang: Lang): Promise<string> {
   if (inspect.code === 0) await sh(["docker", "rm", "-f", name]);
   const img = await sh(["docker", "image", "inspect", image]);
   if (img.code !== 0) {
-    say(c.dim(`🐳 building ${image} (first use of ${lang.name}, this can take a few minutes)…`));
+    progress(c.dim(`🐳 building ${image} (first use of ${lang.name}, this can take a few minutes)…`));
     let built = await sh(["docker", "build", "--progress=plain", "-t", image, "-t", `aoc-${lang.id}:latest`, join(LANGS_DIR, lang.id)]);
     for (let wait = 15; built.code !== 0 && /429|Too Many Requests|toomanyrequests/i.test(built.stdout + built.stderr) && wait <= 120; wait *= 2) {
-      say(c.yellow(`🐳 registry rate limit, retrying in ${wait}s (docker login raises the limit)`));
+      progress(c.yellow(`🐳 registry rate limit, retrying in ${wait}s (docker login raises the limit)`));
       await Bun.sleep(wait * 1000);
       built = await sh(["docker", "build", "--progress=plain", "-t", image, "-t", `aoc-${lang.id}:latest`, join(LANGS_DIR, lang.id)]);
     }
@@ -99,6 +99,8 @@ function containerCwd(dir: string): string {
 export interface Runner {
   build(part: Part): Promise<void>;
   run(input: string, env: RunEnv): Promise<RunResult>;
+  /** lang.format with source on stdin; formatted source on stdout. */
+  format(source: string, file: string): Promise<{ ok: boolean; out: string; err: string }>;
 }
 
 export async function runner(lang: Lang, dir: string): Promise<Runner> {
@@ -133,6 +135,12 @@ export async function runner(lang: Lang, dir: string): Promise<Runner> {
       const lines = r.stdout.trimEnd().split("\n");
       const answer = lines.pop()?.trim() || undefined;
       return { ok: r.code === 0 && answer !== undefined, answer: r.code === 0 ? answer : undefined, log: (r.code === 0 ? lines.join("\n") : r.stdout) + r.stderr, code: r.code, ms };
+    },
+    async format(source, file) {
+      if (!lang.format) return { ok: true, out: source, err: "" };
+      const r = await exec(lang.format, { stdin: source, env: { AOC_FILE: file } });
+      // a formatter that prints nothing would wipe the buffer: treat as failure
+      return { ok: r.code === 0 && (r.stdout.trim() !== "" || source.trim() === ""), out: r.stdout, err: r.stderr };
     },
   };
 }

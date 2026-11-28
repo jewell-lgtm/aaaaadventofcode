@@ -13,6 +13,11 @@ export function say(text: string) {
   if (!jsonMode) console.log(text);
 }
 
+/** Progress notes (image builds, retries): stderr, so they never mix into stdout output like `aoc fmt`. */
+export function progress(text: string) {
+  if (!jsonMode) console.error(text);
+}
+
 export function warn(text: string) {
   if (jsonMode) events.push({ warning: text });
   else console.error(`⚠️  ${text}`);

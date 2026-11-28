@@ -2,7 +2,7 @@ import { resolve } from "path";
 import type { Part } from "./store";
 
 export const COMMANDS = [
-  "start", "info", "test", "run", "submit", "verify", "watch", "puzzle", "lang", "langs", "status", "ex", "where", "help",
+  "start", "info", "test", "run", "submit", "verify", "watch", "puzzle", "lang", "langs", "status", "ex", "where", "fmt", "help",
 ] as const;
 export type Command = (typeof COMMANDS)[number];
 
@@ -69,7 +69,7 @@ export function parseArgs(argv: string[]): Args {
     else if (w === "next" || /^\d{1,4}(\/\d{1,2})?$/.test(w)) a.target.push(w);
     else a.rest.push(w);
   }
-  if (a.rest.length && !["lang", "langs", "ex"].includes(a.command)) throw new ArgError(`Don't understand "${a.rest.join(" ")}". See aoc help`);
+  if (a.rest.length && !["lang", "langs", "ex", "fmt"].includes(a.command)) throw new ArgError(`Don't understand "${a.rest.join(" ")}". See aoc help`);
   if (year) a.target.unshift(year);
   if (day) a.target.push(day);
   return a;

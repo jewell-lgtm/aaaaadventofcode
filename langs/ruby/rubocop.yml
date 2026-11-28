@@ -1,0 +1,10 @@
+# Opinionated community style for AoC solutions; drops cops that only add noise to puzzle scripts.
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+Style/FrozenStringLiteralComment:
+  Enabled: false
+Style/Documentation:
+  Enabled: false
+Metrics:
+  Enabled: false

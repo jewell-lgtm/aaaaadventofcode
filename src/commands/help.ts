@@ -23,6 +23,7 @@ COMMANDS
   aoc ex add [p1|p2] [expected]   add example from stdin
   aoc status [year]    stars
   aoc where            print resolved target
+  aoc fmt <file>       format stdin with <file>'s language formatter (in Docker)
 
 FLAGS
   --lang X  (or AOC_LANG=X, or LANG=X if X is a bank lang)
