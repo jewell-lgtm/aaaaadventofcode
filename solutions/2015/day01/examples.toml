@@ -3,8 +3,9 @@
 # One [[example]] block per test. Every field:
 #
 # [[example]]
-# input = "examples/3.txt"          # input from a file (path relative to this day dir)
-# text = """1,2,3"""                # …or inline instead of `input` (good for one-liners)
+# input = "examples/3.txt"          # input file, relative to this day dir (examples/ is gitignored:
+#                                   #   example inputs are puzzle text and must not be committed)
+# text = """1,2,3"""                # …or inline, for tests you invent yourself (this file IS committed)
 # part1 = "6"                       # expected answer for part 1 ("" = don't check part 1)
 # part2 = "36"                      # expected answer for part 2 ("" = don't check part 2)
 # args = { size = 7, steps = 12 }   # constants that differ in the example: read with arg("size", 71)
@@ -13,67 +14,67 @@
 # Add one from the clipboard instead:  pbpaste | aoc ex add p2 36
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/1.txt"
 part1 = "0"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/2.txt"
 part1 = "0"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/3.txt"
 part1 = "3"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/4.txt"
 part1 = "3"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/5.txt"
 part1 = "3"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/6.txt"
 part1 = "-1"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/7.txt"
 part1 = "-1"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/8.txt"
 part1 = "-3"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/9.txt"
 part1 = "-3"
 part2 = ""
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/10.txt"
 part1 = ""
 part2 = "1"
 auto = true
 
 [[example]]
-input = "examples/removed-from-history.txt"
+input = "examples/11.txt"
 part1 = ""
 part2 = "5"
 auto = true

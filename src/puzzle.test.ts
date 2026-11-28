@@ -38,7 +38,7 @@ describe("list examples", () => {
 });
 
 describe("mergeExamples", () => {
-  const io = { read: (e: { text?: string; input?: string }) => e.text ?? `file:${e.input}`, write: (n: number) => `examples/${n}.txt` };
+  const io = { read: (e: { text?: string; input?: string }) => e.text ?? `file:${e.input}`, write: (n: number) => `examples/${n}.txt`, restore: () => {} };
   test("keeps your edits, fills blanks, appends new", () => {
     const existing = [{ text: "abc", part1: "7", part2: "", auto: false }];
     const found = [
@@ -57,6 +57,6 @@ describe("mergeExamples", () => {
 describe("part 2 reusing the part 1 example", () => {
   test("intermediate-state blocks aren't new examples", () => {
     const ex = extractExamples(fixture("reuse.html")).map(({ text, part1, part2 }) => ({ text, part1, part2 }));
-    expect(ex).toEqual([{ text: "[A] [B]\nmove 1 from 1 to 2\n", part1: "XY", part2: "YX" }]);
+    expect(ex).toEqual([{ text: "{P} {Q}\nswap 1 with 2\n", part1: "QP", part2: "PQ" }]);
   });
 });

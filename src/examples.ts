@@ -36,7 +36,9 @@ export function loadExamples(year: number, day: number): Example[] {
 export function exampleInput(year: number, day: number, ex: Example): string {
   if (ex.text !== undefined) return ex.text;
   if (!ex.input) throw new Error("example has neither input nor text");
-  return readFileSync(join(dayDir(year, day), ex.input), "utf8");
+  const file = join(dayDir(year, day), ex.input);
+  if (!existsSync(file)) throw new Error(`${ex.input} is missing (fresh clone?). Run :Aoc puzzle -f / aoc puzzle -f to restore it from the puzzle page.`);
+  return readFileSync(file, "utf8");
 }
 
 export const expected = (ex: Example, part: Part): string | undefined => (part === 1 ? ex.part1 : ex.part2) || undefined;
@@ -53,8 +55,9 @@ export const EXAMPLES_HEADER = `# Tests for \`:Aoc test\`. Filled from the puzzl
 # One [[example]] block per test. Every field:
 #
 # [[example]]
-# input = "examples/3.txt"          # input from a file (path relative to this day dir)
-# text = """1,2,3"""                # …or inline instead of \`input\` (good for one-liners)
+# input = "examples/3.txt"          # input file, relative to this day dir (examples/ is gitignored:
+#                                   #   example inputs are puzzle text and must not be committed)
+# text = """1,2,3"""                # …or inline, for tests you invent yourself (this file IS committed)
 # part1 = "6"                       # expected answer for part 1 ("" = don't check part 1)
 # part2 = "36"                      # expected answer for part 2 ("" = don't check part 2)
 # args = { size = 7, steps = 12 }   # constants that differ in the example: read with arg("size", 71)
