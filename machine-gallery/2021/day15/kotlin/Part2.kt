@@ -7,8 +7,9 @@ import part1.Pos
 import part1.lowestRisk
 import part1.parse
 
-fun Cave.tiled(times: Int) = Cave(rows * times, cols * times) { (r, c) ->
-    (risk(Pos(r % rows, c % cols)) + r / rows + c / cols - 1) % 9 + 1
-}
+fun Cave.tiled(times: Int) =
+    Cave(rows * times, cols * times) { (r, c) ->
+        (risk(Pos(r % rows, c % cols)) + r / rows + c / cols - 1) % 9 + 1
+    }
 
 fun solve(input: String): Any = lowestRisk(parse(input).tiled(5))

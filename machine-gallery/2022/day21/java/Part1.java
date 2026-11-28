@@ -4,7 +4,9 @@ import java.util.*;
 
 class Part1 {
     sealed interface Job permits Num, Op {}
+
     record Num(long value) implements Job {}
+
     record Op(String left, char op, String right) implements Job {}
 
     static Map<String, Job> parse(String input) {
@@ -12,9 +14,11 @@ class Part1 {
         for (var line : input.lines().filter(l -> !l.isBlank()).toList()) {
             var parts = line.split(": ");
             var expr = parts[1].split(" ");
-            jobs.put(parts[0], expr.length == 1
-                ? new Num(Long.parseLong(expr[0]))
-                : new Op(expr[0], expr[1].charAt(0), expr[2]));
+            jobs.put(
+                    parts[0],
+                    expr.length == 1
+                            ? new Num(Long.parseLong(expr[0]))
+                            : new Op(expr[0], expr[1].charAt(0), expr[2]));
         }
         return jobs;
     }

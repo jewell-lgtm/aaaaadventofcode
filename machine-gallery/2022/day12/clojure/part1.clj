@@ -6,7 +6,7 @@
 (defn parse [input]
   (let [grid (vec (str/split-lines (str/trim input)))
         find (fn [ch] (first (for [r (range (count grid)) c (range (count (grid r)))
-                                  :when (= ch (get-in grid [r c]))] [r c])))]
+                                   :when (= ch (get-in grid [r c]))] [r c])))]
     {:grid grid :start (find \S) :end (find \E)}))
 
 (defn height [{:keys [grid]} pos]

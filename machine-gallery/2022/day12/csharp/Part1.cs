@@ -22,8 +22,14 @@ class Hill
     }
 
     public char? Height(Pos p) =>
-        p.R < 0 || p.R >= rows.Length || p.C < 0 || p.C >= rows[p.R].Length ? null
-        : rows[p.R][p.C] switch { 'S' => 'a', 'E' => 'z', var ch => ch };
+        p.R < 0 || p.R >= rows.Length || p.C < 0 || p.C >= rows[p.R].Length
+            ? null
+            : rows[p.R][p.C] switch
+            {
+                'S' => 'a',
+                'E' => 'z',
+                var ch => ch,
+            };
 
     /// <summary>Fewest steps from any square satisfying goal up to E.</summary>
     public int StepsFromEnd(Func<Pos, bool> goal)
@@ -32,11 +38,19 @@ class Hill
         var queue = new Queue<Pos>([End]);
         while (queue.TryDequeue(out var cur))
         {
-            if (goal(cur)) return dist[cur];
-            Pos[] next = [(cur.R + 1, cur.C), (cur.R - 1, cur.C), (cur.R, cur.C + 1), (cur.R, cur.C - 1)];
+            if (goal(cur))
+                return dist[cur];
+            Pos[] next =
+            [
+                (cur.R + 1, cur.C),
+                (cur.R - 1, cur.C),
+                (cur.R, cur.C + 1),
+                (cur.R, cur.C - 1),
+            ];
             foreach (var n in next)
             {
-                if (Height(n) is not { } h || dist.ContainsKey(n) || Height(cur) - h > 1) continue;
+                if (Height(n) is not { } h || dist.ContainsKey(n) || Height(cur) - h > 1)
+                    continue;
                 dist[n] = dist[cur] + 1;
                 queue.Enqueue(n);
             }

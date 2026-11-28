@@ -22,7 +22,8 @@ fun lowestRisk(cave: Cave): Int {
         val (d, p) = queue.poll()
         if (p == goal) return d
         if (d > best.getValue(p)) continue
-        for (n in listOf(Pos(p.r + 1, p.c), Pos(p.r - 1, p.c), Pos(p.r, p.c + 1), Pos(p.r, p.c - 1))) {
+        for (n in
+            listOf(Pos(p.r + 1, p.c), Pos(p.r - 1, p.c), Pos(p.r, p.c + 1), Pos(p.r, p.c - 1))) {
             if (n.r !in 0..<cave.rows || n.c !in 0..<cave.cols) continue
             val nd = d + cave.risk(n)
             if (nd < (best[n] ?: Int.MAX_VALUE)) {

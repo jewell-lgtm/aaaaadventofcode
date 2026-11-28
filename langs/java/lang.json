@@ -5,5 +5,6 @@
   "solution": { "1": "Part1.java", "2": "Part2.java" },
   "build": "mkdir -p .build && { [ -e .build/ok ] && [ -z \"$(find . -maxdepth 1 -name '*.java' -newer .build/ok)\" ] || { touch .build/new && javac -d .build -Xlint:-options *.java && mv .build/new .build/ok; }; }",
   "run": "java -XX:+UseSerialGC -Xss512m -cp .build Main",
-  "ignore": [".build/"]
+  "ignore": [".build/"],
+  "format": "google-java-format --aosp -"
 }

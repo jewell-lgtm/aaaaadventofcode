@@ -11,4 +11,5 @@ let solve (input: string) =
             match pairProduct (target - a) rest with
             | Some p -> int64 a * p
             | None -> go rest
+
     go (parse input)

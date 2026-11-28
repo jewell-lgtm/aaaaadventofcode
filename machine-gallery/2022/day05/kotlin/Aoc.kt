@@ -12,6 +12,9 @@ private val args: Map<String, String> =
         .associate { m -> m.groupValues[1] to m.groupValues[2].ifEmpty { m.groupValues[3] } }
 
 fun arg(name: String, default: Int): Int = args[name]?.toInt() ?: default
+
 fun arg(name: String, default: Long): Long = args[name]?.toLong() ?: default
+
 fun arg(name: String, default: Boolean): Boolean = args[name]?.toBoolean() ?: default
+
 fun arg(name: String, default: String): String = args[name] ?: default

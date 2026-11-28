@@ -3,7 +3,8 @@
 import java.util.regex.*;
 
 class Part2 {
-    static final Pattern TOKEN = Pattern.compile("mul\\((\\d{1,3}),(\\d{1,3})\\)|do\\(\\)|don't\\(\\)");
+    static final Pattern TOKEN =
+            Pattern.compile("mul\\((\\d{1,3}),(\\d{1,3})\\)|do\\(\\)|don't\\(\\)");
 
     static Object solve(String input) {
         boolean enabled = true;
@@ -12,7 +13,9 @@ class Part2 {
             switch (m.group()) {
                 case "do()" -> enabled = true;
                 case "don't()" -> enabled = false;
-                default -> { if (enabled) sum += Part1.product(m); }
+                default -> {
+                    if (enabled) sum += Part1.product(m);
+                }
             }
         }
         return sum;

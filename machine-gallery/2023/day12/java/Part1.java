@@ -6,7 +6,9 @@ class Part1 {
     record Row(String springs, int[] groups) {
         static Row parse(String line) {
             var parts = line.split(" ");
-            return new Row(parts[0], Arrays.stream(parts[1].split(",")).mapToInt(Integer::parseInt).toArray());
+            return new Row(
+                    parts[0],
+                    Arrays.stream(parts[1].split(",")).mapToInt(Integer::parseInt).toArray());
         }
 
         long arrangements() {
@@ -36,6 +38,10 @@ class Part1 {
     }
 
     static Object solve(String input) {
-        return input.lines().filter(l -> !l.isBlank()).map(Row::parse).mapToLong(Row::arrangements).sum();
+        return input.lines()
+                .filter(l -> !l.isBlank())
+                .map(Row::parse)
+                .mapToLong(Row::arrangements)
+                .sum();
     }
 }

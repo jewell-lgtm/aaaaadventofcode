@@ -10,11 +10,17 @@ object Part1:
     val Array(drawing, procedure) = input.split("\n\n", 2)
     val rows = drawing.linesIterator.toVector
     val width = rows.last.trim.split("\\s+").length
-    val stacks = Vector.tabulate(width)(i => rows.init.flatMap(_.lift(1 + 4 * i)).filter(_.isLetter).toList)
-    val moves = procedure.linesIterator.collect { case MoveLine(n, f, t) => Move(n.toInt, f.toInt - 1, t.toInt - 1) }.toList
+    val stacks = Vector.tabulate(width)(i =>
+      rows.init.flatMap(_.lift(1 + 4 * i)).filter(_.isLetter).toList
+    )
+    val moves = procedure.linesIterator.collect { case MoveLine(n, f, t) =>
+      Move(n.toInt, f.toInt - 1, t.toInt - 1)
+    }.toList
     (stacks, moves)
 
-  /** Apply all moves; `lift` turns the taken crates into the order they land in. */
+  /** Apply all moves; `lift` turns the taken crates into the order they land
+    * in.
+    */
   def operate(input: String)(lift: List[Char] => List[Char]): String =
     val (stacks, moves) = parse(input)
     val end = moves.foldLeft(stacks) { case (s, Move(n, from, to)) =>
@@ -23,4 +29,5 @@ object Part1:
     }
     end.map(_.head).mkString
 
-  def solve(input: String): Any = operate(input)(_.reverse) // one at a time: order flips
+  def solve(input: String): Any =
+    operate(input)(_.reverse) // one at a time: order flips

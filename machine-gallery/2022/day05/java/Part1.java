@@ -22,21 +22,29 @@ class Part1 {
             var stack = new ArrayDeque<Character>();
             int col = 1 + 4 * i;
             for (var row : drawing.subList(0, drawing.size() - 1)) {
-                if (col < row.length() && Character.isLetter(row.charAt(col))) stack.addLast(row.charAt(col));
+                if (col < row.length() && Character.isLetter(row.charAt(col)))
+                    stack.addLast(row.charAt(col));
             }
             stacks.add(stack);
         }
         var nums = Pattern.compile("move (\\d+) from (\\d+) to (\\d+)");
-        var moves = nums.matcher(sections[1]).results()
-            .map(m -> new Move(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)) - 1, Integer.parseInt(m.group(3)) - 1))
-            .toList();
+        var moves =
+                nums.matcher(sections[1])
+                        .results()
+                        .map(m ->
+                                new Move(
+                                        Integer.parseInt(m.group(1)),
+                                        Integer.parseInt(m.group(2)) - 1,
+                                        Integer.parseInt(m.group(3)) - 1))
+                        .toList();
         return new Ship(stacks, moves);
     }
 
     static Object solve(String input) {
         var ship = parse(input);
         for (var m : ship.moves()) {
-            for (int i = 0; i < m.count(); i++) ship.stacks().get(m.to()).push(ship.stacks().get(m.from()).pop());
+            for (int i = 0; i < m.count(); i++)
+                ship.stacks().get(m.to()).push(ship.stacks().get(m.from()).pop());
         }
         return ship.tops();
     }

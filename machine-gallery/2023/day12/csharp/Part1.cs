@@ -12,12 +12,15 @@ record Row(string Springs, int[] Groups)
 
     private long Count(int i, int g, Dictionary<(int, int), long> memo)
     {
-        if (i >= Springs.Length) return g == Groups.Length ? 1 : 0;
-        if (memo.TryGetValue((i, g), out var cached)) return cached;
+        if (i >= Springs.Length)
+            return g == Groups.Length ? 1 : 0;
+        if (memo.TryGetValue((i, g), out var cached))
+            return cached;
         long ways = 0;
-        if (Springs[i] != '#') ways += Count(i + 1, g, memo);                         // operational
+        if (Springs[i] != '#')
+            ways += Count(i + 1, g, memo); // operational
         if (Springs[i] != '.' && g < Groups.Length && Fits(i, Groups[g]))
-            ways += Count(i + Groups[g] + 1, g + 1, memo);                                // group + gap
+            ways += Count(i + Groups[g] + 1, g + 1, memo); // group + gap
         return memo[(i, g)] = ways;
     }
 
@@ -28,7 +31,10 @@ record Row(string Springs, int[] Groups)
         && (i + n == Springs.Length || Springs[i + n] != '#');
 
     public Row Unfold(int times) =>
-        new(string.Join('?', Enumerable.Repeat(Springs, times)), Enumerable.Repeat(Groups, times).SelectMany(g => g).ToArray());
+        new(
+            string.Join('?', Enumerable.Repeat(Springs, times)),
+            Enumerable.Repeat(Groups, times).SelectMany(g => g).ToArray()
+        );
 }
 
 static class Part1

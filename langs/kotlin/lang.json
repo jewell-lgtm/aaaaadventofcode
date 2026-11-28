@@ -5,5 +5,6 @@
   "solution": { "1": "Part1.kt", "2": "Part2.kt" },
   "build": "mkdir -p .build && { [ -e .build/ok ] && [ -z \"$(find . -maxdepth 1 -name '*.kt' -newer .build/ok)\" ] || { touch .build/new && kotlinc -nowarn -d .build *.kt && mv .build/new .build/ok; }; }",
   "run": "java -XX:+UseSerialGC -Xss512m -cp .build:/opt/kotlinc/lib/kotlin-stdlib.jar MainKt",
-  "ignore": [".build/"]
+  "ignore": [".build/"],
+  "format": "ktfmt -"
 }

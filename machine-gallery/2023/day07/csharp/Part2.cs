@@ -11,5 +11,6 @@ static class Part2
         };
     }
 
-    public static object Solve(string input) => Part1.Winnings(Part1.Parse(input), JokerShape, "J23456789TQKA");
+    public static object Solve(string input) =>
+        Part1.Winnings(Part1.Parse(input), JokerShape, "J23456789TQKA");
 }

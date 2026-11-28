@@ -7,15 +7,20 @@ data class Pos(val r: Int, val c: Int) {
 }
 
 class Hill(private val rows: List<String>) {
-    private fun find(ch: Char) = rows.withIndex().firstNotNullOf { (r, row) -> row.indexOf(ch).takeIf { it >= 0 }?.let { Pos(r, it) } }
+    private fun find(ch: Char) =
+        rows.withIndex().firstNotNullOf { (r, row) ->
+            row.indexOf(ch).takeIf { it >= 0 }?.let { Pos(r, it) }
+        }
+
     val start = find('S')
     val end = find('E')
 
-    fun height(p: Pos): Char? = when (val ch = rows.getOrNull(p.r)?.getOrNull(p.c)) {
-        'S' -> 'a'
-        'E' -> 'z'
-        else -> ch
-    }
+    fun height(p: Pos): Char? =
+        when (val ch = rows.getOrNull(p.r)?.getOrNull(p.c)) {
+            'S' -> 'a'
+            'E' -> 'z'
+            else -> ch
+        }
 
     /** Fewest steps from any square satisfying goal up to E. */
     fun stepsFromEnd(goal: (Pos) -> Boolean): Int {

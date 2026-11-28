@@ -22,7 +22,11 @@ class Part1 {
     }
 
     static Hill parse(String input) {
-        var grid = input.lines().filter(l -> !l.isEmpty()).map(String::toCharArray).toArray(char[][]::new);
+        var grid =
+                input.lines()
+                        .filter(l -> !l.isEmpty())
+                        .map(String::toCharArray)
+                        .toArray(char[][]::new);
         Pos start = null, end = null;
         for (int r = 0; r < grid.length; r++)
             for (int c = 0; c < grid[r].length; c++) {
@@ -41,7 +45,9 @@ class Part1 {
             if (goal.test(cur)) return dist.get(cur);
             for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
                 var next = new Pos(cur.r() + d[0], cur.c() + d[1]);
-                if (hill.inside(next) && !dist.containsKey(next) && hill.height(cur) - hill.height(next) <= 1) {
+                if (hill.inside(next)
+                        && !dist.containsKey(next)
+                        && hill.height(cur) - hill.height(next) <= 1) {
                     dist.put(next, dist.get(cur) + 1);
                     queue.add(next);
                 }

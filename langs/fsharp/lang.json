@@ -5,5 +5,6 @@
   "solution": { "1": "Part1.fs", "2": "Part2.fs" },
   "build": "mkdir -p .build && { [ -e .build/ok ] && [ -z \"$(find . -maxdepth 1 -name '*.fs*' -newer .build/ok)\" ] || { touch .build/new && dotnet build -c Release -o .build/out --nologo -v q -clp:NoSummary && mv .build/new .build/ok; }; }",
   "run": "dotnet .build/out/Aoc.dll",
-  "ignore": [".build/", "bin/", "obj/"]
+  "ignore": [".build/", "bin/", "obj/"],
+  "format": "f=$(mktemp --suffix=\".${AOC_FILE##*.}\"); cat > \"$f\"; fantomas \"$f\" > /dev/null && cat \"$f\"; r=$?; rm -f \"$f\"; exit $r"
 }

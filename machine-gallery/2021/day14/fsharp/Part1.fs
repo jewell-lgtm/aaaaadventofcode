@@ -9,10 +9,15 @@ let parse (input: string) =
             rules.Split('\n', System.StringSplitOptions.RemoveEmptyEntries)
             |> Array.map (fun l -> (l[0], l[1]), l[6])
             |> Map.ofArray
+
         template.Trim(), rules
     | _ -> failwith "expected template and rules"
 
-let sumByKey pairs = pairs |> Seq.groupBy fst |> Seq.map (fun (k, vs) -> k, Seq.sumBy snd vs) |> Map.ofSeq
+let sumByKey pairs =
+    pairs
+    |> Seq.groupBy fst
+    |> Seq.map (fun (k, vs) -> k, Seq.sumBy snd vs)
+    |> Map.ofSeq
 
 let step rules (pairs: Map<char * char, int64>) =
     pairs
@@ -31,6 +36,7 @@ let spread steps (template: string, rules) =
         Seq.append (pairs |> Seq.map (fun (KeyValue((a, _), n)) -> a, n)) [ template[template.Length - 1], 1L ]
         |> sumByKey
         |> Map.values
+
     Seq.max counts - Seq.min counts
 
 let solve (input: string) = parse input |> spread 10

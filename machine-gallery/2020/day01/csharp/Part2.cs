@@ -4,8 +4,7 @@ static class Part2
     public static object Solve(string input)
     {
         var nums = Part1.Parse(input);
-        return nums
-            .Select((a, i) => a * Part1.PairProduct(nums.Skip(i + 1), Part1.Target - a))
+        return nums.Select((a, i) => a * Part1.PairProduct(nums.Skip(i + 1), Part1.Target - a))
             .First(p => p is not null)!;
     }
 }

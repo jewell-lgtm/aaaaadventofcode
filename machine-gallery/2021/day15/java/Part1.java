@@ -4,9 +4,10 @@ import java.util.*;
 
 class Part1 {
     static int[][] parse(String input) {
-        return input.lines().filter(l -> !l.isEmpty())
-            .map(l -> l.chars().map(ch -> ch - '0').toArray())
-            .toArray(int[][]::new);
+        return input.lines()
+                .filter(l -> !l.isEmpty())
+                .map(l -> l.chars().map(ch -> ch - '0').toArray())
+                .toArray(int[][]::new);
     }
 
     static int lowestRisk(int[][] risk) {

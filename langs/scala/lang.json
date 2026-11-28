@@ -15,5 +15,6 @@
     ".build/",
     ".scala-build/",
     ".bsp/"
-  ]
+  ],
+  "format": "d=$(mktemp -d); cat > \"$d/$AOC_FILE\"; scalafmt --quiet --non-interactive --config /etc/aoc-scalafmt.conf \"$d/$AOC_FILE\" && cat \"$d/$AOC_FILE\"; r=$?; rm -rf \"$d\"; exit $r"
 }

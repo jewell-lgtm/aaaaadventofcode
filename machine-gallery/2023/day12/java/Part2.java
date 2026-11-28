@@ -10,7 +10,11 @@ class Part2 {
     }
 
     static Object solve(String input) {
-        return input.lines().filter(l -> !l.isBlank()).map(Part1.Row::parse).map(Part2::unfold)
-            .mapToLong(Part1.Row::arrangements).sum();
+        return input.lines()
+                .filter(l -> !l.isBlank())
+                .map(Part1.Row::parse)
+                .map(Part2::unfold)
+                .mapToLong(Part1.Row::arrangements)
+                .sum();
     }
 }

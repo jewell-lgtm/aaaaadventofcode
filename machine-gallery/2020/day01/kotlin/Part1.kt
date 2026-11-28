@@ -3,7 +3,8 @@ package part1
 
 const val TARGET = 2020
 
-fun parse(input: String): List<Int> = input.lines().filter { it.isNotBlank() }.map { it.trim().toInt() }
+fun parse(input: String): List<Int> =
+    input.lines().filter { it.isNotBlank() }.map { it.trim().toInt() }
 
 /** Product of some a, b in nums with a + b == target, or null. */
 fun pairProduct(nums: List<Int>, target: Int): Long? {

@@ -4,7 +4,8 @@ import java.io.IOException;
 class Main {
     public static void main(String[] args) throws IOException {
         var input = new String(System.in.readAllBytes());
-        var answer = "2".equals(System.getenv("AOC_PART")) ? Part2.solve(input) : Part1.solve(input);
+        var answer =
+                "2".equals(System.getenv("AOC_PART")) ? Part2.solve(input) : Part1.solve(input);
         System.out.println(answer);
     }
 }

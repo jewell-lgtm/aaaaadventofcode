@@ -10,29 +10,41 @@ class Monkey(
     private val ifFalse: Int,
 ) {
     var inspected = 0L
+
     fun target(worry: Long) = if (worry % divisor == 0L) ifTrue else ifFalse
 }
 
-private val BLOCK = Regex(
-    """Monkey \d+:\s+Starting items: ([\d, ]*)\s+Operation: new = old ([*+]) (\w+)\s+""" +
-        """Test: divisible by (\d+)\s+If true: throw to monkey (\d+)\s+If false: throw to monkey (\d+)"""
-)
+private val BLOCK =
+    Regex(
+        """Monkey \d+:\s+Starting items: ([\d, ]*)\s+Operation: new = old ([*+]) (\w+)\s+""" +
+            """Test: divisible by (\d+)\s+If true: throw to monkey (\d+)\s+If false: throw to monkey (\d+)""",
+    )
 
 private fun operation(op: String, operand: String): (Long) -> Long {
     val n = operand.toLongOrNull()
     return when (op) {
-        "*" -> { old -> old * (n ?: old) }
-        else -> { old -> old + (n ?: old) }
+        "*" -> { old ->
+            old * (n ?: old)
+        }
+        else -> { old ->
+            old + (n ?: old)
+        }
     }
 }
 
-fun parse(input: String): List<Monkey> = BLOCK.findAll(input).map { m ->
-    val (items, op, operand, divisor, ifTrue, ifFalse) = m.destructured
-    Monkey(
-        ArrayDeque(items.split(", ").map(String::toLong)),
-        operation(op, operand), divisor.toLong(), ifTrue.toInt(), ifFalse.toInt(),
-    )
-}.toList()
+fun parse(input: String): List<Monkey> =
+    BLOCK.findAll(input)
+        .map { m ->
+            val (items, op, operand, divisor, ifTrue, ifFalse) = m.destructured
+            Monkey(
+                ArrayDeque(items.split(", ").map(String::toLong)),
+                operation(op, operand),
+                divisor.toLong(),
+                ifTrue.toInt(),
+                ifFalse.toInt(),
+            )
+        }
+        .toList()
 
 fun monkeyBusiness(monkeys: List<Monkey>, rounds: Int, relief: (Long) -> Long): Long {
     repeat(rounds) {

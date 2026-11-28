@@ -12,7 +12,8 @@ let parse (input: string) =
         | _ -> failwithf "bad line %s" line)
 
 /// Group sizes, largest first: [3; 2] is a full house, [1; 1; 1; 1; 1] high card.
-let shape (cards: string) = cards |> Seq.countBy id |> Seq.map snd |> Seq.sortDescending |> List.ofSeq
+let shape (cards: string) =
+    cards |> Seq.countBy id |> Seq.map snd |> Seq.sortDescending |> List.ofSeq
 
 let winnings shapeOf (order: string) hands =
     hands
@@ -20,4 +21,5 @@ let winnings shapeOf (order: string) hands =
     |> Array.mapi (fun i h -> int64 (i + 1) * h.Bid)
     |> Array.sum
 
-let solve (input: string) = parse input |> winnings shape "23456789TJQKA"
+let solve (input: string) =
+    parse input |> winnings shape "23456789TJQKA"

@@ -10,8 +10,12 @@ let example = Environment.GetEnvironmentVariable "AOC_EXAMPLE" = "1"
 
 let private args =
     match Environment.GetEnvironmentVariable "AOC_ARGS" with
-    | null | "" -> Map.empty
-    | json -> JsonSerializer.Deserialize<Collections.Generic.Dictionary<string, JsonElement>> json |> Seq.map (|KeyValue|) |> Map.ofSeq
+    | null
+    | "" -> Map.empty
+    | json ->
+        JsonSerializer.Deserialize<Collections.Generic.Dictionary<string, JsonElement>> json
+        |> Seq.map (|KeyValue|)
+        |> Map.ofSeq
 
 let arg<'T> (name: string) (fallback: 'T) : 'T =
     match args.TryFind name with

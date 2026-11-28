@@ -6,4 +6,5 @@ object Part2:
       case top :: rest => (top + jokers) :: rest
       case Nil         => List(jokers)
 
-  def solve(input: String): Any = Part1.winnings(Part1.parse(input), jokerShape, "J23456789TQKA")
+  def solve(input: String): Any =
+    Part1.winnings(Part1.parse(input), jokerShape, "J23456789TQKA")

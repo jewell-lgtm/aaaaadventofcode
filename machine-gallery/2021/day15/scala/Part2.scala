@@ -3,6 +3,10 @@
 object Part2:
   def tiled(cave: Part1.Cave, times: Int): Part1.Cave =
     import cave.*
-    Part1.Cave(rows * times, cols * times, (r, c) => (risk(r % rows, c % cols) + r / rows + c / cols - 1) % 9 + 1)
+    Part1.Cave(
+      rows * times,
+      cols * times,
+      (r, c) => (risk(r % rows, c % cols) + r / rows + c / cols - 1) % 9 + 1
+    )
 
   def solve(input: String): Any = Part1.lowestRisk(tiled(Part1.parse(input), 5))

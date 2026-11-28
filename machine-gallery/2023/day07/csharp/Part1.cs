@@ -7,7 +7,8 @@ static class Part1
     static readonly string[] Shapes = ["11111", "2111", "221", "311", "32", "41", "5"];
 
     public static List<Hand> Parse(string input) =>
-        input.Split('\n', StringSplitOptions.RemoveEmptyEntries)
+        input
+            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
             .Select(line => line.Split(' '))
             .Select(p => new Hand(p[0], long.Parse(p[1])))
             .ToList();

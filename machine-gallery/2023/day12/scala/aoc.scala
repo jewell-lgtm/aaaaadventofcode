@@ -5,9 +5,11 @@ package aoc
 
 val example: Boolean = sys.env.get("AOC_EXAMPLE").contains("1")
 
-private lazy val args: Map[String, ujson.Value] = ujson.read(sys.env.getOrElse("AOC_ARGS", "{}")).obj.toMap
+private lazy val args: Map[String, ujson.Value] =
+  ujson.read(sys.env.getOrElse("AOC_ARGS", "{}")).obj.toMap
 
-/** Reads a value of the default's type: Int, Long, Double, Boolean or String. */
+/** Reads a value of the default's type: Int, Long, Double, Boolean or String.
+  */
 def arg[A](name: String, default: A): A =
   args.get(name).fold(default) { v =>
     (default match

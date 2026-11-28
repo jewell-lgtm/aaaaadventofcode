@@ -7,7 +7,9 @@ object Part1:
   type Pos = (Int, Int)
 
   class Hill(rows: Vector[String]):
-    private def find(ch: Char): Pos = rows.indices.collectFirst { case r if rows(r).contains(ch) => (r, rows(r).indexOf(ch)) }.get
+    private def find(ch: Char): Pos = rows.indices.collectFirst {
+      case r if rows(r).contains(ch) => (r, rows(r).indexOf(ch))
+    }.get
     val start: Pos = find('S')
     val end: Pos = find('E')
 
@@ -32,7 +34,9 @@ object Part1:
           go(rest.enqueueAll(next), dist ++ next.map(_ -> (dist(cur) + 1)))
       go(Queue(end), Map(end -> 0))
 
-  def parse(input: String) = Hill(input.linesIterator.filter(_.nonEmpty).toVector)
+  def parse(input: String) = Hill(
+    input.linesIterator.filter(_.nonEmpty).toVector
+  )
 
   def solve(input: String): Any =
     val hill = parse(input)

@@ -8,10 +8,13 @@ object Part1:
 
   type Jobs = Map[String, Job]
 
-  def parse(input: String): Jobs = input.linesIterator.filter(_.nonEmpty).map {
-    case s"$name: $a $op $b" => name -> Op(a, op.head, b)
-    case s"$name: $n"        => name -> Num(n.toLong)
-  }.toMap
+  def parse(input: String): Jobs = input.linesIterator
+    .filter(_.nonEmpty)
+    .map {
+      case s"$name: $a $op $b" => name -> Op(a, op.head, b)
+      case s"$name: $n"        => name -> Num(n.toLong)
+    }
+    .toMap
 
   def apply(op: Char, a: Long, b: Long): Long = op match
     case '+' => a + b

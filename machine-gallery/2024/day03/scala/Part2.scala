@@ -6,9 +6,9 @@ object Part2:
 
   def solve(input: String): Any =
     val (_, sum) = Token.findAllIn(input).foldLeft((true, 0L)) {
-      case ((_, sum), "do()")             => (true, sum)
-      case ((_, sum), "don't()")          => (false, sum)
-      case ((true, sum), Mul(a, b))       => (true, sum + a.toLong * b.toLong)
-      case (state, _)                     => state
+      case ((_, sum), "do()")       => (true, sum)
+      case ((_, sum), "don't()")    => (false, sum)
+      case ((true, sum), Mul(a, b)) => (true, sum + a.toLong * b.toLong)
+      case (state, _)               => state
     }
     sum

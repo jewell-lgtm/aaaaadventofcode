@@ -6,7 +6,11 @@ class Part1 {
     static final int TARGET = 2020;
 
     static List<Integer> parse(String input) {
-        return input.lines().filter(l -> !l.isBlank()).map(String::strip).map(Integer::parseInt).toList();
+        return input.lines()
+                .filter(l -> !l.isBlank())
+                .map(String::strip)
+                .map(Integer::parseInt)
+                .toList();
     }
 
     /** Some a, b in nums with a + b == target, as a * b. */
