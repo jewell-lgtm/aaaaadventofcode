@@ -17,6 +17,8 @@ export function acceptedAnswers(html: string): string[] {
   return [...html.matchAll(/Your puzzle answer was <code>(.*?)<\/code>/g)].map((m) => decode(m[1]));
 }
 
+const stripTags = (s: string) => s.replace(/<[^>]+>/g, "");
+
 export function decode(s: string): string {
   return s
     .replace(/<[^>]+>/g, "")
@@ -32,9 +34,11 @@ export function toMarkdown(html: string, year: number, day: number): string {
   const parts = articles(html).map(({ html: a }) =>
     a
       .replace(/<h2[^>]*>--- (.*?) ---<\/h2>/g, "\n## $1\n\n")
-      .replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_, code) => `\n\`\`\`\n${decode(code).replace(/\n$/, "")}\n\`\`\`\n\n`)
-      .replace(/<code><em>(.*?)<\/em><\/code>|<em><code>(.*?)<\/code><\/em>/g, (_, a, b) => `**\`${decode(a ?? b)}\`**`)
-      .replace(/<code>(.*?)<\/code>/g, (_, code) => `\`${decode(code)}\``)
+      // Keep entities (&lt; …) encoded until the very end: decoding here would turn `<` into
+      // something the tag-stripping below eats (2015 day 3's "west (`<`)" lost half a paragraph).
+      .replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/g, (_, code) => `\n\`\`\`\n${stripTags(code).replace(/\n$/, "")}\n\`\`\`\n\n`)
+      .replace(/<code><em>(.*?)<\/em><\/code>|<em><code>(.*?)<\/code><\/em>/g, (_, a, b) => `**\`${stripTags(a ?? b)}\`**`)
+      .replace(/<code>(.*?)<\/code>/g, (_, code) => `\`${stripTags(code)}\``)
       .replace(/<em class="star">(.*?)<\/em>/g, "*$1*")
       .replace(/<em>(.*?)<\/em>/g, "**$1**")
       .replace(/<a href="([^"]*)"[^>]*>(.*?)<\/a>/g, (_, href, text) => `[${text}](${href.startsWith("/") ? "https://adventofcode.com" + href : href})`)

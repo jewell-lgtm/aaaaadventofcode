@@ -21,6 +21,7 @@ describe("block examples", () => {
     expect(md).toContain("```\n1 2\n3 4\n```");
     expect(md).toContain("**`10`**");
     expect(md).toContain("> Part 2 answer: `99<1`");
+    expect(md).toContain("Arrows: left (`<`) and right (`>`) both count, and `a<b` means less.");
   });
 });
 
