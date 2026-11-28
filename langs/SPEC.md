@@ -79,3 +79,16 @@ The puzzle text is in `machine-gallery/YYYY/dayDD/puzzle.md` (part 1 only, since
 ## Rules for parallel work
 
 Several agents work in this repo at once, each on its own languages. Only create or edit `langs/<your ids>/` and `machine-gallery/*/day*/<your ids>/`. Never touch `src/`, other languages, `day.json`, `examples.toml` or git. If the harness gets in your way, stop and report what you'd change.
+
+## Formatter (`format` in lang.json)
+
+`aoc fmt <file>` (and format-on-save in nvim) runs `format` inside the language's container, in the file's dir:
+
+- **stdin** is the source, **stdout** must be the complete formatted source, and a **non-zero exit** means failure (the editor then keeps the buffer unchanged). Printing nothing counts as a failure.
+- `AOC_FILE` holds the file's basename, for formatters that need the extension (`--stdin-filepath "$AOC_FILE"`).
+- Use the language's **dominant, opinionated community formatter**, pinned in the Dockerfile and installed at image build time, never fetched at format time. Examples: gofmt, rustfmt, clang-format, `zig fmt --stdin`, `mix format -`, `gleam format --stdin`, ocamlformat, ormolu/fourmolu, google-java-format, ktfmt/ktlint, scalafmt, cljfmt/zprint, csharpier, fantomas, swift-format, dfmt, raco fmt, perltidy, stylua, JuliaFormatter, php-cs-fixer, `dart format`, `crystal tool format -`, nimpretty, styler.
+- If it can't read stdin, use a temp file in the container: `f=$(mktemp --suffix=.nim); cat > "$f"; nimpretty "$f" && cat "$f"`.
+- Don't let it touch anything else: no project files, no caches in the day dir.
+- It must be fast when warm (well under 2s, and ideally under 0.5s). If the only option is slow (JVM startup, Julia), say so in your report.
+- No formatter exists for the language (e.g. Common Lisp, Octave)? Leave `format` out and say so.
+- Reference implementations: `langs/ruby` (RuboCop, with a config file baked into the image), `langs/python` (ruff), `langs/ts` (Prettier).
