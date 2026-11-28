@@ -1,4 +1,5 @@
 <?php
+
 // Shared: name => int|[left, op, right]; match expressions evaluate and invert.
 
 function parse_tree(string $input): array

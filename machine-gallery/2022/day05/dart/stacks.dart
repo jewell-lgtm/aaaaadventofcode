@@ -6,7 +6,8 @@ final _move = RegExp(r'move (\d+) from (\d+) to (\d+)');
 (List<List<String>>, List<Move>) parse(String input) {
   final [drawing, procedure] = input.trimRight().split('\n\n');
   final rows = drawing.split('\n')..removeLast();
-  final width = (rows.map((r) => r.length).reduce((a, b) => a > b ? a : b) + 1) ~/ 4;
+  final width =
+      (rows.map((r) => r.length).reduce((a, b) => a > b ? a : b) + 1) ~/ 4;
   final stacks = [
     for (var i = 0; i < width; i++)
       [
@@ -16,7 +17,11 @@ final _move = RegExp(r'move (\d+) from (\d+) to (\d+)');
   ];
   final moves = [
     for (final m in _move.allMatches(procedure))
-      (count: int.parse(m[1]!), from: int.parse(m[2]!) - 1, to: int.parse(m[3]!) - 1),
+      (
+        count: int.parse(m[1]!),
+        from: int.parse(m[2]!) - 1,
+        to: int.parse(m[3]!) - 1
+      ),
   ];
   return (stacks, moves);
 }

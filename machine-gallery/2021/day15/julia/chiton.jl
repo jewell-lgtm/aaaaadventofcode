@@ -1,8 +1,13 @@
 # Shared: build the (tiled) risk matrix with broadcasting, then Dijkstra with a bucket queue.
 function risk_matrix(input, tiles)
-    base = permutedims(reduce(hcat, [parse.(Int, collect(row)) for row in split(chomp(input), '\n')]))
+    base = permutedims(
+        reduce(hcat, [parse.(Int, collect(row)) for row in split(chomp(input), '\n')]),
+    )
     h, w = size(base)
-    return [mod1(base[mod1(r, h), mod1(c, w)] + (r - 1) ÷ h + (c - 1) ÷ w, 9) for r in 1:h*tiles, c in 1:w*tiles]
+    return [
+        mod1(base[mod1(r, h), mod1(c, w)] + (r - 1) ÷ h + (c - 1) ÷ w, 9) for
+        r in 1:(h*tiles), c in 1:(w*tiles)
+    ]
 end
 
 function lowest_risk(risk)

@@ -1,6 +1,8 @@
 {
   "name": "Crystal",
-  "aliases": ["cr"],
+  "aliases": [
+    "cr"
+  ],
   "criteria": "Ruby-like expressiveness (blocks, Enumerable chains, case/in, Hash/Set with defaults) compiled to native speed with static types; good for parsing-heavy puzzles that then need a fast simulation or search.",
   "solution": {
     "1": "part1.cr",
@@ -11,5 +13,8 @@
   "caches": {
     "/root/.cache/crystal": "crystal"
   },
-  "ignore": [".build/"]
+  "ignore": [
+    ".build/"
+  ],
+  "format": "crystal tool format -"
 }

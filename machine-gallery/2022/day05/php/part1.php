@@ -1,4 +1,5 @@
 <?php
+
 // Supply Stacks, part 1: PHP arrays as stacks, crates moved one at a time.
 // PHP: array_splice pulls off the top n; array_reverse models single moves.
 require_once __DIR__ . '/stacks.php';

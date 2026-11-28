@@ -5,6 +5,6 @@ use strict;
 use warnings;
 use Cards;
 
-sub solve { Cards::winnings($_[0], 'J23456789TQKA', 1) }
+sub solve { Cards::winnings( $_[0], 'J23456789TQKA', 1 ) }
 
 1;

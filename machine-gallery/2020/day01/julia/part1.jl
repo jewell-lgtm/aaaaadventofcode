@@ -5,6 +5,6 @@ using .Aoc: arg, example
 function solve(input)
     xs = parse.(Int, split(input))
     n = length(xs)
-    pairs = ((xs[i], xs[j]) for i in 1:n for j in i+1:n)
+    pairs = ((xs[i], xs[j]) for i in 1:n for j in (i+1):n)
     return prod(first(p for p in pairs if sum(p) == 2020))
 end

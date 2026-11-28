@@ -2,4 +2,6 @@
 -- Lua: integer division // and % compute the tile offset.
 local chiton = require("chiton")
 
-return function(input) return chiton.lowest_risk(input, 5) end
+return function(input)
+  return chiton.lowest_risk(input, 5)
+end

@@ -2,4 +2,6 @@
 -- Lua: same comparator; jokers are counted separately and added to the top group.
 local cards = require("cards")
 
-return function(input) return cards.winnings(input, "J23456789TQKA", true) end
+return function(input)
+  return cards.winnings(input, "J23456789TQKA", true)
+end

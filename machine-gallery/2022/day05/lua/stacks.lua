@@ -6,7 +6,10 @@ function M.parse(input)
   local lines = aoc.lines(input)
   local blank
   for i, line in ipairs(lines) do
-    if line == "" then blank = i break end
+    if line == "" then
+      blank = i
+      break
+    end
   end
   local stacks = {}
   for r = blank - 2, 1, -1 do
@@ -33,10 +36,14 @@ function M.run(input, keep_order)
     for k = 1, m.n do
       dst[#dst + 1] = keep_order and src[base + k] or src[#src - k + 1]
     end
-    for k = #src, base + 1, -1 do src[k] = nil end
+    for k = #src, base + 1, -1 do
+      src[k] = nil
+    end
   end
   local tops = {}
-  for i = 1, #stacks do tops[i] = stacks[i][#stacks[i]] or "" end
+  for i = 1, #stacks do
+    tops[i] = stacks[i][#stacks[i]] or ""
+  end
   return table.concat(tops)
 end
 

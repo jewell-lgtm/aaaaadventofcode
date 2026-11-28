@@ -1,4 +1,5 @@
 <?php
+
 // Mull It Over, part 2: one alternation, scanned in order, with match() deciding each token.
 // PHP: match (true) expressions and list destructuring with defaults.
 

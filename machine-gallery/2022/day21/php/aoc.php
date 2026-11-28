@@ -1,4 +1,5 @@
 <?php
+
 // Harness helpers.
 //   Aoc::example(): true when running an example (aoc test).
 //   Aoc::arg('size', 71): example-specific constant from examples.toml `args`, else the default.

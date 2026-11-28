@@ -5,6 +5,6 @@ use strict;
 use warnings;
 use Chiton;
 
-sub solve { Chiton::lowest_risk($_[0], 1) }
+sub solve { Chiton::lowest_risk( $_[0], 1 ) }
 
 1;

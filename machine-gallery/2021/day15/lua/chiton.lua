@@ -6,7 +6,9 @@ function M.lowest_risk(input, tiles)
   local base = {}
   for r, line in ipairs(aoc.lines(input)) do
     base[r - 1] = {}
-    for c = 1, #line do base[r - 1][c - 1] = tonumber(line:sub(c, c)) end
+    for c = 1, #line do
+      base[r - 1][c - 1] = tonumber(line:sub(c, c))
+    end
   end
   local h, w = #base + 1, #base[0] + 1
   local H, W = h * tiles, w * tiles
@@ -20,7 +22,9 @@ function M.lowest_risk(input, tiles)
     for _, p in ipairs(buckets[d] or {}) do
       local r, c = p // W, p % W
       if dist[p] == d then
-        if r == H - 1 and c == W - 1 then return d end
+        if r == H - 1 and c == W - 1 then
+          return d
+        end
         for _, n in ipairs({ { r + 1, c }, { r - 1, c }, { r, c + 1 }, { r, c - 1 } }) do
           local nr, nc = n[1], n[2]
           if nr >= 0 and nc >= 0 and nr < H and nc < W then

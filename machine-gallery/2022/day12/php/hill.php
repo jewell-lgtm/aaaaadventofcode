@@ -1,4 +1,5 @@
 <?php
+
 // Shared: grid as an array of strings, BFS with SplQueue.
 
 function hill_height(string $ch): int

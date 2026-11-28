@@ -5,6 +5,6 @@ use strict;
 use warnings;
 use Hill;
 
-sub solve { Hill::shortest_path($_[0], qr/[Sa]/) }
+sub solve { Hill::shortest_path( $_[0], qr/[Sa]/ ) }
 
 1;

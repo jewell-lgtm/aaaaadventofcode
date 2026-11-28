@@ -2,6 +2,10 @@
   "name": "PHP",
   "aliases": [],
   "criteria": "Ordered hash-arrays for everything, preg_match_all and sscanf for parsing, SplPriorityQueue for Dijkstra, GMP-free bigints via strings only; pragmatic for parsing and map/set bookkeeping.",
-  "solution": { "1": "part1.php", "2": "part2.php" },
-  "run": "php main.php"
+  "solution": {
+    "1": "part1.php",
+    "2": "part2.php"
+  },
+  "run": "php main.php",
+  "format": "f=$(mktemp --suffix=.php); cat > \"$f\"; php -l \"$f\" >&2 && php-cs-fixer fix --config /etc/aoc-php-cs-fixer.php --quiet \"$f\" && cat \"$f\""
 }

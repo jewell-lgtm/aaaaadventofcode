@@ -2,7 +2,7 @@
 use strict;
 use warnings;
 
-my $module = ($ENV{AOC_PART} // '1') eq '2' ? 'Part2' : 'Part1';
+my $module = ( $ENV{AOC_PART} // '1' ) eq '2' ? 'Part2' : 'Part1';
 require "$module.pm";
 my $input = do { local $/; <STDIN> };
 print $module->can('solve')->($input), "\n";

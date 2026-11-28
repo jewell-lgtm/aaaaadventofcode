@@ -37,7 +37,7 @@ func lowestTotalRisk*(cave: Cave): int =
   while frontier.len > 0:
     let (total, p) = frontier.pop
     if p == goal: return total
-    if total > best[p.r][p.c]: continue   # stale heap entry
+    if total > best[p.r][p.c]: continue # stale heap entry
     for q in cave.neighbours(p):
       let next = total + cave.risk(q)
       if next < best[q.r][q.c]:

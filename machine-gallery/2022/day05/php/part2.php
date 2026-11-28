@@ -1,4 +1,5 @@
 <?php
+
 // Supply Stacks, part 2: the CrateMover 9001 moves the slice in one go, order kept.
 // PHP: part 1 without array_reverse.
 require_once __DIR__ . '/stacks.php';

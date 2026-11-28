@@ -4,7 +4,9 @@ local function solve(input)
   local seen = {}
   for n in input:gmatch("%d+") do
     n = tonumber(n)
-    if seen[2020 - n] then return n * (2020 - n) end
+    if seen[2020 - n] then
+      return n * (2020 - n)
+    end
     seen[n] = true
   end
   error("no pair sums to 2020")

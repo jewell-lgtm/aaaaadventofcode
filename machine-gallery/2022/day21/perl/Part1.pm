@@ -5,6 +5,8 @@ use strict;
 use warnings;
 use MonkeyMath;
 
-sub solve { sprintf '%.0f', MonkeyMath::evaluate(MonkeyMath::parse($_[0]), 'root') }
+sub solve {
+    sprintf '%.0f', MonkeyMath::evaluate( MonkeyMath::parse( $_[0] ), 'root' );
+}
 
 1;

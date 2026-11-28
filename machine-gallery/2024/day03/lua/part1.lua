@@ -3,7 +3,9 @@
 local function solve(input)
   local total = 0
   for a, b in input:gmatch("mul%((%d+),(%d+)%)") do
-    if #a <= 3 and #b <= 3 then total = total + tonumber(a) * tonumber(b) end
+    if #a <= 3 and #b <= 3 then
+      total = total + tonumber(a) * tonumber(b)
+    end
   end
   return total
 end

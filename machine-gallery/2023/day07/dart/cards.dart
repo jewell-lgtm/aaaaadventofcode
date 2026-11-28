@@ -24,7 +24,11 @@ HandType handType(String hand, {required bool jokers}) {
 int winnings(String input, String order, {bool jokers = false}) {
   final hands = [
     for (final [hand, bid] in input.trim().split('\n').map((l) => l.split(' ')))
-      (type: handType(hand, jokers: jokers), ranks: hand.split('').map(order.indexOf).toList(), bid: int.parse(bid)),
+      (
+        type: handType(hand, jokers: jokers),
+        ranks: hand.split('').map(order.indexOf).toList(),
+        bid: int.parse(bid)
+      ),
   ];
   hands.sort((a, b) {
     if (a.type != b.type) return a.type.index - b.type.index;

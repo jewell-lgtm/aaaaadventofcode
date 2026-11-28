@@ -5,6 +5,6 @@ use strict;
 use warnings;
 use Springs;
 
-sub solve { Springs::total($_[0], 5) }
+sub solve { Springs::total( $_[0], 5 ) }
 
 1;

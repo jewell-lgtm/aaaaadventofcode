@@ -5,6 +5,8 @@ use strict;
 use warnings;
 use Monkeys;
 
-sub solve { Monkeys::business(20, sub { int($_[0] / 3) }, Monkeys::parse($_[0])) }
+sub solve {
+    Monkeys::business( 20, sub { int( $_[0] / 3 ) }, Monkeys::parse( $_[0] ) );
+}
 
 1;

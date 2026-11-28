@@ -8,5 +8,8 @@
   },
   "build": "mkdir -p .build && { [ -f .build/main ] && [ -z \"$(find . -name '*.nim' -newer .build/main)\" ] || nim c -d:release --hints:off --warnings:off --nimcache:.build/cache -o:.build/main main.nim; }",
   "run": ".build/main",
-  "ignore": [".build/"]
+  "ignore": [
+    ".build/"
+  ],
+  "format": "f=$(mktemp --suffix=.nim); cat > \"$f\"; nimpretty \"$f\" && cat \"$f\""
 }

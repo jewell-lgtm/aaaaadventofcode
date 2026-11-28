@@ -6,10 +6,10 @@ use warnings;
 
 sub solve {
     my ($input) = @_;
-    my @nums = split ' ', $input;
-    my %index = map { $nums[$_] => $_ } 0 .. $#nums;
-    for my $i (0 .. $#nums) {
-        for my $j ($i + 1 .. $#nums) {
+    my @nums    = split ' ', $input;
+    my %index   = map { $nums[$_] => $_ } 0 .. $#nums;
+    for my $i ( 0 .. $#nums ) {
+        for my $j ( $i + 1 .. $#nums ) {
             my $c = 2020 - $nums[$i] - $nums[$j];
             my $k = $index{$c};
             return $nums[$i] * $nums[$j] * $c if defined $k && $k > $j;

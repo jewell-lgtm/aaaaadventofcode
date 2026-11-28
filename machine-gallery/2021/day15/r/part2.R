@@ -44,8 +44,9 @@ read_grid <- function(input) {
 
 tile <- function(risk, times = 5) {
   shifted <- function(i, j) (risk + i + j - 1) %% 9 + 1
-  do.call(rbind, lapply(seq_len(times) - 1, function(i)
-    do.call(cbind, lapply(seq_len(times) - 1, function(j) shifted(i, j)))))
+  do.call(rbind, lapply(seq_len(times) - 1, function(i) {
+    do.call(cbind, lapply(seq_len(times) - 1, function(j) shifted(i, j)))
+  }))
 }
 
 solve <- function(input) lowest_risk(tile(read_grid(input)))

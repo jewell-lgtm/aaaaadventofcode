@@ -1,12 +1,13 @@
 <?php
+
 // Shared: Dijkstra with SplPriorityQueue (a max-heap, so priorities are negated).
 
 function lowest_risk(string $input, int $tiles): int
 {
-    $base = array_map(fn ($row) => array_map('intval', str_split($row)), explode("\n", rtrim($input)));
+    $base = array_map(fn($row) => array_map('intval', str_split($row)), explode("\n", rtrim($input)));
     [$h, $w] = [count($base), count($base[0])];
     [$H, $W] = [$h * $tiles, $w * $tiles];
-    $risk = fn ($r, $c) => ($base[$r % $h][$c % $w] + intdiv($r, $h) + intdiv($c, $w) - 1) % 9 + 1;
+    $risk = fn($r, $c) => ($base[$r % $h][$c % $w] + intdiv($r, $h) + intdiv($c, $w) - 1) % 9 + 1;
 
     $dist = [0 => 0];
     $queue = new SplPriorityQueue();

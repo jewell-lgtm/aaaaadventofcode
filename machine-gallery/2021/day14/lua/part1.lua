@@ -2,4 +2,6 @@
 -- Lua: string tables as counters; gmatch reads all the rules in one loop.
 local polymer = require("polymer")
 
-return function(input) return polymer.spread(input, 10) end
+return function(input)
+  return polymer.spread(input, 10)
+end

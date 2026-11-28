@@ -7,6 +7,7 @@ import 'part2.dart' as part2;
 
 Future<void> main() async {
   final input = await stdin.transform(utf8.decoder).join();
-  final solve = Platform.environment['AOC_PART'] == '2' ? part2.solve : part1.solve;
+  final solve =
+      Platform.environment['AOC_PART'] == '2' ? part2.solve : part1.solve;
   print(solve(input));
 }

@@ -6,7 +6,8 @@ extension on Map<String, int> {
 int polymerSpread(String input, int steps) {
   final [template, rulesBlock] = input.trim().split('\n\n');
   final rules = {
-    for (final [pair, c] in rulesBlock.split('\n').map((l) => l.split(' -> '))) pair: c,
+    for (final [pair, c] in rulesBlock.split('\n').map((l) => l.split(' -> ')))
+      pair: c,
   };
 
   var pairs = <String, int>{};
@@ -19,7 +20,9 @@ int polymerSpread(String input, int steps) {
     pairs.forEach((pair, n) {
       switch (rules[pair]) {
         case final c?:
-          next..bump(pair[0] + c, n)..bump(c + pair[1], n);
+          next
+            ..bump(pair[0] + c, n)
+            ..bump(c + pair[1], n);
         case null:
           next.bump(pair, n);
       }

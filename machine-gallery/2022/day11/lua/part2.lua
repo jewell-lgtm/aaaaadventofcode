@@ -5,6 +5,10 @@ local monkeys = require("monkeys")
 return function(input)
   local ms = monkeys.parse(input)
   local modulus = 1
-  for _, m in ipairs(ms) do modulus = modulus * m.divisor end
-  return monkeys.business(ms, 10000, function(w) return w % modulus end)
+  for _, m in ipairs(ms) do
+    modulus = modulus * m.divisor
+  end
+  return monkeys.business(ms, 10000, function(w)
+    return w % modulus
+  end)
 end

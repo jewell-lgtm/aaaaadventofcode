@@ -6,9 +6,9 @@ use warnings;
 use Monkeys;
 
 sub solve {
-    my @monkeys = Monkeys::parse($_[0]);
+    my @monkeys = Monkeys::parse( $_[0] );
     my $modulus = Monkeys::divisor_product(@monkeys);
-    return Monkeys::business(10_000, sub { $_[0] % $modulus }, @monkeys);
+    return Monkeys::business( 10_000, sub { $_[0] % $modulus }, @monkeys );
 }
 
 1;

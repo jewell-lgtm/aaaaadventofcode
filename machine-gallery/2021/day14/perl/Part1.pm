@@ -5,6 +5,6 @@ use strict;
 use warnings;
 use Polymer;
 
-sub solve { Polymer::spread($_[0], 10) }
+sub solve { Polymer::spread( $_[0], 10 ) }
 
 1;

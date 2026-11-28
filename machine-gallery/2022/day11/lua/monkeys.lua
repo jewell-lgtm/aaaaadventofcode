@@ -6,14 +6,20 @@ function M.parse(input)
   for block in (input .. "\n\n"):gmatch("(.-)\n\n") do
     if block:find("Monkey") then
       local items = {}
-      for n in block:match("items: ([%d, ]+)"):gmatch("%d+") do items[#items + 1] = tonumber(n) end
+      for n in block:match("items: ([%d, ]+)"):gmatch("%d+") do
+        items[#items + 1] = tonumber(n)
+      end
       local sym, rhs = block:match("old (.) (%w+)")
       local value = tonumber(rhs)
       monkeys[#monkeys + 1] = {
         items = items,
         op = function(old)
           local v = value or old
-          if sym == "*" then return old * v else return old + v end
+          if sym == "*" then
+            return old * v
+          else
+            return old + v
+          end
         end,
         divisor = tonumber(block:match("divisible by (%d+)")),
         if_true = tonumber(block:match("true: throw to monkey (%d+)")) + 1,
@@ -38,8 +44,12 @@ function M.business(monkeys, rounds, relieve)
     end
   end
   local counts = {}
-  for i, m in ipairs(monkeys) do counts[i] = m.inspected end
-  table.sort(counts, function(a, b) return a > b end)
+  for i, m in ipairs(monkeys) do
+    counts[i] = m.inspected
+  end
+  table.sort(counts, function(a, b)
+    return a > b
+  end)
   return counts[1] * counts[2]
 end
 

@@ -4,7 +4,8 @@ import std/[strutils, sequtils]
 import part1
 
 func unfold(rec: Record): Record =
-  Record(springs: newSeqWith(5, rec.springs).join("?"), groups: rec.groups.cycle(5))
+  Record(springs: newSeqWith(5, rec.springs).join("?"),
+      groups: rec.groups.cycle(5))
 
 proc solve*(input: string): int =
   for rec in parseRecords(input):

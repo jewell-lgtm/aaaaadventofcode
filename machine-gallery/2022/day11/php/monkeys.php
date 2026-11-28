@@ -1,4 +1,5 @@
 <?php
+
 // Shared: a small Monkey class with promoted constructor properties, parsed with sscanf-like regexes.
 
 final class Monkey
@@ -11,13 +12,12 @@ final class Monkey
         public int $divisor,
         public int $ifTrue,
         public int $ifFalse,
-    ) {
-    }
+    ) {}
 
     public static function parse(string $block): self
     {
         $lines = explode("\n", $block);
-        $num = fn (string $line): int => (int) preg_replace('/\D/', '', $line);
+        $num = fn(string $line): int => (int) preg_replace('/\D/', '', $line);
         preg_match('/old (.) (\w+)/', $lines[2], $m);
         [, $sym, $rhs] = $m;
         return new self(
@@ -51,7 +51,7 @@ function monkey_business(array $monkeys, int $rounds, Closure $relieve): int
             $m->items = [];
         }
     }
-    $counts = array_map(fn ($m) => $m->inspected, $monkeys);
+    $counts = array_map(fn($m) => $m->inspected, $monkeys);
     rsort($counts);
     return $counts[0] * $counts[1];
 }

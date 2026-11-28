@@ -1,4 +1,5 @@
 <?php
+
 // Shared parser: str_split each drawing row into 4-char cells; cell[1] is the crate letter.
 
 function parse_stacks(string $input): array
@@ -21,5 +22,5 @@ function parse_stacks(string $input): array
 
 function tops(array $stacks): string
 {
-    return implode('', array_map(fn ($s) => end($s), $stacks));
+    return implode('', array_map(fn($s) => end($s), $stacks));
 }

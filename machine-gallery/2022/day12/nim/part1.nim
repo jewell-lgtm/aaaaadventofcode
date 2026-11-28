@@ -34,7 +34,8 @@ proc stepsFromSummit*(grid: Grid, isStart: proc(c: char): bool): int =
     let p = queue.popFirst
     if isStart(grid[p.r][p.c]): return dist[p]
     for q in grid.neighbours(p):
-      if q notin dist and elevation(grid[p.r][p.c]) - elevation(grid[q.r][q.c]) <= 1:
+      if q notin dist and elevation(grid[p.r][p.c]) - elevation(grid[q.r][
+          q.c]) <= 1:
         dist[q] = dist[p] + 1
         queue.addLast q
   -1

@@ -13,6 +13,9 @@ end
 
 evaluate(tree, name) = evaluate(tree, tree[name])
 evaluate(tree, n::Integer) = n // 1
-evaluate(tree, (left, op, right)::Tuple) = OPS[op](evaluate(tree, left), evaluate(tree, right))
+evaluate(tree, (left, op, right)::Tuple) =
+    OPS[op](evaluate(tree, left), evaluate(tree, right))
 
-depends_on(tree, name) = name == "humn" || (tree[name] isa Tuple && any(depends_on(tree, n) for n in tree[name][[1, 3]]))
+depends_on(tree, name) =
+    name == "humn" ||
+    (tree[name] isa Tuple && any(depends_on(tree, n) for n in tree[name][[1, 3]]))

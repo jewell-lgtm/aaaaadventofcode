@@ -3,5 +3,7 @@
 local hill = require("hill")
 
 return function(input)
-  return hill.shortest_path(input, function(ch) return ch == "S" or ch == "a" end)
+  return hill.shortest_path(input, function(ch)
+    return ch == "S" or ch == "a"
+  end)
 end

@@ -8,8 +8,11 @@ monkey_env <- function(lines) {
   for (line in lines) {
     name <- sub(":.*", "", line)
     job <- strsplit(sub(".*: ", "", line), " ")[[1]]
-    expr <- if (length(job) == 1) as.numeric(job)
-            else call(job[2], as.name(job[1]), as.name(job[3]))
+    expr <- if (length(job) == 1) {
+      as.numeric(job)
+    } else {
+      call(job[2], as.name(job[1]), as.name(job[3]))
+    }
     do.call(delayedAssign, list(name, expr, env, env))
   }
   env

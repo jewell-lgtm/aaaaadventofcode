@@ -15,6 +15,8 @@ example <- Sys.getenv("AOC_EXAMPLE") == "1"
 
 arg <- function(name, default) {
   v <- .aoc_args[[name]]
-  if (is.null(v)) return(default)
+  if (is.null(v)) {
+    return(default)
+  }
   if (is.logical(default)) v == "true" else as(v, class(default))
 }

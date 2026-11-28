@@ -26,10 +26,10 @@ func classify(cards: string, jokers: bool): HandType =
   if jokers:
     wild = counts.getOrDefault('J')
     counts.del 'J'
-  var sizes = @[0]                       # keeps JJJJJ well-defined
+  var sizes = @[0] # keeps JJJJJ well-defined
   for n in counts.values: sizes.add n
   sizes.sort(Descending)
-  sizes[0] += wild                       # jokers always join the biggest group
+  sizes[0] += wild # jokers always join the biggest group
   case sizes[0]
   of 5: fiveKind
   of 4: fourKind

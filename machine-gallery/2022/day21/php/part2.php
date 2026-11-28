@@ -1,4 +1,5 @@
 <?php
+
 // Monkey Math, part 2: rewrite root as left - right == 0, then walk down the branch holding humn,
 // inverting each operation against the value of the other (known) branch.
 require_once __DIR__ . '/monkeys.php';

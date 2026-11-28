@@ -1,4 +1,5 @@
 <?php
+
 // Report Repair, part 2: sort, then a two-pointer sweep for each fixed first entry.
 // PHP: sort() in place and plain index arithmetic; O(n^2) without extra memory.
 

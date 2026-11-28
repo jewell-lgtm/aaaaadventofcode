@@ -2,4 +2,6 @@
 -- Lua: table.concat with a separator does the unfolding; counts fit in 64-bit integers.
 local springs = require("springs")
 
-return function(input) return springs.total(input, 5) end
+return function(input)
+  return springs.total(input, 5)
+end

@@ -7,7 +7,7 @@ use Part1;
 
 sub solve {
     my ($input) = @_;
-    (my $active = $input) =~ s/don't\(\).*?(?:do\(\)|\z)//gs;
+    ( my $active = $input ) =~ s/don't\(\).*?(?:do\(\)|\z)//gs;
     return Part1::solve($active);
 }
 

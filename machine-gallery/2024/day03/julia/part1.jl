@@ -2,4 +2,6 @@
 # Julia: regex literals r"..." and a generator inside sum().
 using .Aoc: arg, example
 
-solve(input) = sum(prod(parse.(Int, m.captures)) for m in eachmatch(r"mul\((\d{1,3}),(\d{1,3})\)", input))
+solve(input) = sum(
+    prod(parse.(Int, m.captures)) for m in eachmatch(r"mul\((\d{1,3}),(\d{1,3})\)", input)
+)

@@ -8,9 +8,13 @@ use JSON::PP;
 use Exporter 'import';
 our @EXPORT_OK = qw(example arg);
 
-my $ARGS = decode_json($ENV{AOC_ARGS} || '{}');
+my $ARGS = decode_json( $ENV{AOC_ARGS} || '{}' );
 
-sub example { ($ENV{AOC_EXAMPLE} // '') eq '1' }
-sub arg { my ($name, $default) = @_; exists $ARGS->{$name} ? $ARGS->{$name} : $default }
+sub example { ( $ENV{AOC_EXAMPLE} // '' ) eq '1' }
+
+sub arg {
+    my ( $name, $default ) = @_;
+    exists $ARGS->{$name} ? $ARGS->{$name} : $default;
+}
 
 1;

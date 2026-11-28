@@ -1,4 +1,5 @@
 <?php
+
 // Shared: memoised recursion over (index, group); the memo is a static array keyed "i,g".
 
 function arrangements(string $row, array $groups): int

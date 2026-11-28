@@ -3,5 +3,7 @@
 local monkeys = require("monkeys")
 
 return function(input)
-  return monkeys.business(monkeys.parse(input), 20, function(w) return w // 3 end)
+  return monkeys.business(monkeys.parse(input), 20, function(w)
+    return w // 3
+  end)
 end

@@ -21,7 +21,9 @@ solve <- function(input) {
   stacks <- parse_stacks(lines[seq_len(blank - 1)])
 
   for (m in parse_moves(lines[-seq_len(blank)])) {
-    k <- m[1]; from <- m[2]; to <- m[3]
+    k <- m[1]
+    from <- m[2]
+    to <- m[3]
     lifted <- head(stacks[[from]], k)
     stacks[[from]] <- tail(stacks[[from]], -k)
     stacks[[to]] <- c(lifted, stacks[[to]])

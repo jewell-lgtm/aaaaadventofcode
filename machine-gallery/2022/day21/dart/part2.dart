@@ -7,20 +7,26 @@ int solveFor(Map<String, Job> tree, String name, int target) {
   final Op(:left, :op, :right) = tree[name]! as Op;
   if (dependsOnHumn(tree, left)) {
     final known = evaluate(tree, right);
-    return solveFor(tree, left, switch (op) {
-      '+' => target - known,
-      '-' => target + known,
-      '*' => target ~/ known,
-      _ => target * known,
-    });
+    return solveFor(
+        tree,
+        left,
+        switch (op) {
+          '+' => target - known,
+          '-' => target + known,
+          '*' => target ~/ known,
+          _ => target * known,
+        });
   }
   final known = evaluate(tree, left);
-  return solveFor(tree, right, switch (op) {
-    '+' => target - known,
-    '-' => known - target,
-    '*' => target ~/ known,
-    _ => known ~/ target,
-  });
+  return solveFor(
+      tree,
+      right,
+      switch (op) {
+        '+' => target - known,
+        '-' => known - target,
+        '*' => target ~/ known,
+        _ => known ~/ target,
+      });
 }
 
 Object solve(String input) {

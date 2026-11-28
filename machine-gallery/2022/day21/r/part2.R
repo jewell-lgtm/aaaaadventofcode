@@ -12,8 +12,11 @@ monkey_env <- function(jobs) {
   env <- new.env()
   for (name in names(jobs)) {
     job <- jobs[[name]]
-    expr <- if (length(job) == 1) as.numeric(job)
-            else call(job[2], as.name(job[1]), as.name(job[3]))
+    expr <- if (length(job) == 1) {
+      as.numeric(job)
+    } else {
+      call(job[2], as.name(job[1]), as.name(job[3]))
+    }
     do.call(delayedAssign, list(name, expr, env, env))
   }
   env
@@ -34,7 +37,8 @@ invert <- function(op, target, known, x_on_left) {
     "+" = target - known,
     "*" = target / known,
     "-" = if (x_on_left) target + known else known - target,
-    "/" = if (x_on_left) target * known else known / target)
+    "/" = if (x_on_left) target * known else known / target
+  )
 }
 
 solve <- function(input) {

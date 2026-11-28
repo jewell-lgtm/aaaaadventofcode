@@ -2,4 +2,6 @@
 -- Lua: same mover, keep_order = true.
 local stacks = require("stacks")
 
-return function(input) return stacks.run(input, true) end
+return function(input)
+  return stacks.run(input, true)
+end

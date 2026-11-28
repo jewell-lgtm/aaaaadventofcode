@@ -7,8 +7,10 @@
 neighbour_pairs <- function(u, nr, nc) {
   r <- (u - 1) %% nr + 1
   c <- (u - 1) %/% nr + 1
-  cbind(from = c(u[r > 1], u[r < nr], u[c > 1], u[c < nc]),
-        to   = c(u[r > 1] - 1, u[r < nr] + 1, u[c > 1] - nr, u[c < nc] + nr))
+  cbind(
+    from = c(u[r > 1], u[r < nr], u[c > 1], u[c < nc]),
+    to = c(u[r > 1] - 1, u[r < nr] + 1, u[c > 1] - nr, u[c < nc] + nr)
+  )
 }
 
 # Steps from every cell to `goal`, walking edges in reverse: we may step down

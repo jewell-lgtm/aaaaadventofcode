@@ -1,4 +1,5 @@
 <?php
+
 // Shared: an array of pair counts; each rule AB -> C turns every AB into AC + CB.
 
 function polymer_spread(string $input, int $steps): int
@@ -8,7 +9,7 @@ function polymer_spread(string $input, int $steps): int
     $rules = array_combine($m[1], $m[2]);
 
     $pairs = array_count_values(array_map(
-        fn ($i) => substr($template, $i, 2),
+        fn($i) => substr($template, $i, 2),
         range(0, strlen($template) - 2),
     ));
 

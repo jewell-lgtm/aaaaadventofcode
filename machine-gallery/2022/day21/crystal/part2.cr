@@ -9,7 +9,7 @@ module Part2
       @humn_below.fetch(name) do
         job = jobs[name]
         @humn_below[name] = name == "humn" ||
-          (job.is_a?(Part1::Op) && (depends_on_humn?(job.left) || depends_on_humn?(job.right)))
+                            (job.is_a?(Part1::Op) && (depends_on_humn?(job.left) || depends_on_humn?(job.right)))
       end
     end
 
@@ -20,19 +20,19 @@ module Part2
       if depends_on_humn?(job.left)
         known = eval(job.right)
         solve(job.left, case job.operator
-          when '+' then target - known
-          when '-' then target + known
-          when '*' then target // known
-          else          target * known
-          end)
+        when '+' then target - known
+        when '-' then target + known
+        when '*' then target // known
+        else          target * known
+        end)
       else
         known = eval(job.left)
         solve(job.right, case job.operator
-          when '+' then target - known
-          when '-' then known - target
-          when '*' then target // known
-          else          known // target
-          end)
+        when '+' then target - known
+        when '-' then known - target
+        when '*' then target // known
+        else          known // target
+        end)
       end
     end
 

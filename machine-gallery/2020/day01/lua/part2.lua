@@ -12,7 +12,9 @@ local function solve(input)
       local a, b = nums[i], nums[j]
       local c = 2020 - a - b
       local need = 1 + (c == a and 1 or 0) + (c == b and 1 or 0)
-      if (count[c] or 0) >= need then return a * b * c end
+      if (count[c] or 0) >= need then
+        return a * b * c
+      end
     end
   end
   error("no triple sums to 2020")

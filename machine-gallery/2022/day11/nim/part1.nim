@@ -23,7 +23,7 @@ func apply(op: Operation, old: int): int =
   of okSquare: old * old
 
 func parseOperation(line: string): Operation =
-  let words = line.splitWhitespace      # ... "old" "*" "19"
+  let words = line.splitWhitespace # ... "old" "*" "19"
   if words[^1] == "old": Operation(kind: okSquare)
   elif words[^2] == "*": Operation(kind: okMul, operand: words[^1].parseInt)
   else: Operation(kind: okAdd, operand: words[^1].parseInt)

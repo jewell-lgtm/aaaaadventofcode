@@ -30,12 +30,14 @@ int apply(String op, int a, int b) => switch (op) {
 
 int evaluate(Map<String, Job> tree, String name) => switch (tree[name]!) {
       Number(:final value) => value,
-      Op(:final left, :final op, :final right) => apply(op, evaluate(tree, left), evaluate(tree, right)),
+      Op(:final left, :final op, :final right) =>
+        apply(op, evaluate(tree, left), evaluate(tree, right)),
     };
 
 bool dependsOnHumn(Map<String, Job> tree, String name) =>
     name == 'humn' ||
     switch (tree[name]!) {
-      Op(:final left, :final right) => dependsOnHumn(tree, left) || dependsOnHumn(tree, right),
+      Op(:final left, :final right) =>
+        dependsOnHumn(tree, left) || dependsOnHumn(tree, right),
       Number() => false,
     };

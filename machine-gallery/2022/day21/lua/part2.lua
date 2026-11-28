@@ -6,13 +6,17 @@ local ops = monkeys.ops
 local inverse_left = { ["+"] = "-", ["-"] = "+", ["*"] = "/", ["/"] = "*" }
 
 local function solve_for(tree, name, target)
-  if name == "humn" then return target end
+  if name == "humn" then
+    return target
+  end
   local left, op, right = table.unpack(tree[name])
   if monkeys.depends_on(tree, left) then
     return solve_for(tree, left, ops[inverse_left[op]](target, monkeys.evaluate(tree, right)))
   end
   local known = monkeys.evaluate(tree, left)
-  if op == "-" or op == "/" then return solve_for(tree, right, ops[op](known, target)) end
+  if op == "-" or op == "/" then
+    return solve_for(tree, right, ops[op](known, target))
+  end
   return solve_for(tree, right, ops[inverse_left[op]](target, known))
 end
 
