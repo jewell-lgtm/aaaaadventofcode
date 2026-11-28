@@ -10,9 +10,15 @@ auto solve(string input) {
     bool enabled = true;
     foreach (c; input.matchAll(regex(`mul\((\d{1,3}),(\d{1,3})\)|do\(\)|don't\(\)`))) {
         switch (c.hit) {
-            case "do()": enabled = true; break;
-            case "don't()": enabled = false; break;
-            default: if (enabled) total += product(c);
+        case "do()":
+            enabled = true;
+            break;
+        case "don't()":
+            enabled = false;
+            break;
+        default:
+            if (enabled)
+                total += product(c);
         }
     }
     return total;

@@ -10,5 +10,6 @@
   "run": ".build/p$AOC_PART",
   "ignore": [
     ".build/"
-  ]
+  ],
+  "format": "swift-format format --assume-filename \"$AOC_FILE\""
 }

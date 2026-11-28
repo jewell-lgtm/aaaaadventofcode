@@ -6,5 +6,6 @@
   "build": "mkdir -p .build && { [ -f .build/main ] && [ -z \"$(find . -maxdepth 1 -name '*.zig' -newer .build/main)\" ]; } || zig build-exe -O ReleaseSafe main.zig -femit-bin=.build/main",
   "run": ".build/main",
   "caches": { "/root/.cache/zig": "zig" },
-  "ignore": [".build/", ".zig-cache/"]
+  "ignore": [".build/", ".zig-cache/"],
+  "format": "zig fmt --stdin"
 }

@@ -17,16 +17,10 @@ Monkey[] parseMonkeys(string input) {
         auto lastNumber = (string line) => line.split.back.to!long;
         auto expr = lines[2].split; // ["Operation:", "new", "=", "old", "*", "19"]
         immutable op = expr[4], rhs = expr[5];
-        return Monkey(
-            lines[1].findSplitAfter(": ")[1].split(", ").map!(to!long).array,
-            (long old) {
-                immutable operand = rhs == "old" ? old : rhs.to!long;
-                return op == "*" ? old * operand : old + operand;
-            },
-            lastNumber(lines[3]),
-            lastNumber(lines[4]),
-            lastNumber(lines[5]),
-        );
+        return Monkey(lines[1].findSplitAfter(": ")[1].split(", ").map!(to!long).array, (long old) {
+            immutable operand = rhs == "old" ? old : rhs.to!long;
+            return op == "*" ? old * operand : old + operand;
+        }, lastNumber(lines[3]), lastNumber(lines[4]), lastNumber(lines[5]),);
     }).array;
 }
 

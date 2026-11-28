@@ -6,5 +6,6 @@
   "build": "go build -o .build/main .",
   "run": ".build/main",
   "caches": { "/root/.cache/go-build": "go-build" },
-  "ignore": [".build/"]
+  "ignore": [".build/"],
+  "format": "gofmt"
 }

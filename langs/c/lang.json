@@ -12,5 +12,6 @@
   "run": ".build/p$AOC_PART",
   "ignore": [
     ".build/"
-  ]
+  ],
+  "format": "clang-format-19 --style=file:/etc/aoc-clang-format --assume-filename=\"$AOC_FILE\""
 }

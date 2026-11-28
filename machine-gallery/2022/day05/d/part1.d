@@ -4,7 +4,9 @@ module part1;
 
 import std.algorithm, std.array, std.conv, std.range, std.string, std.typecons;
 
-struct Move { size_t count, from, to; }
+struct Move {
+    size_t count, from, to;
+}
 
 auto parse(string input) {
     auto sections = input.split("\n\n");
@@ -12,7 +14,8 @@ auto parse(string input) {
     auto stacks = new char[][]((rows.back.length + 2) / 4); // " 1   2   3": 4 chars per stack
     foreach_reverse (row; rows[0 .. $ - 1])
         foreach (i, ref stack; stacks)
-            if (1 + 4 * i < row.length && row[1 + 4 * i] != ' ') stack ~= row[1 + 4 * i];
+            if (1 + 4 * i < row.length && row[1 + 4 * i] != ' ')
+                stack ~= row[1 + 4 * i];
 
     auto moves = sections[1].splitLines.map!((line) {
         auto n = line.split.drop(1).stride(2).map!(to!size_t).array; // "move 1 from 2 to 1"
@@ -22,7 +25,9 @@ auto parse(string input) {
 }
 
 string tops(char[][] stacks) {
-    return stacks.filter!(s => !s.empty).map!(s => s.back).to!string;
+    return stacks.filter!(s => !s.empty)
+        .map!(s => s.back)
+        .to!string;
 }
 
 auto solve(string input) {

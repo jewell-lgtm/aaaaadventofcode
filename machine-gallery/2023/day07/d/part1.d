@@ -5,14 +5,25 @@ module part1;
 
 import std.algorithm, std.array, std.conv, std.range, std.string;
 
-struct Hand { int[] shape, values; long bid; }
+struct Hand {
+    int[] shape, values;
+    long bid;
+}
 
 Hand parseHand(string line, string order, bool jokers) {
     auto parts = line.split;
     auto cards = parts[0];
-    auto shape = cards.filter!(c => !jokers || c != 'J').array.sort.group.map!(g => cast(int) g[1]).array.sort!"a > b".release;
+    auto shape = cards.filter!(c => !jokers || c != 'J')
+        .array
+        .sort
+        .group
+        .map!(g => cast(int) g[1])
+        .array
+        .sort!"a > b"
+        .release;
     if (jokers) {
-        if (shape.empty) shape = [0]; // JJJJJ
+        if (shape.empty)
+            shape = [0]; // JJJJJ
         shape[0] += cast(int) cards.count('J');
     }
     auto values = cards.map!(c => cast(int) order.indexOf(c)).array;

@@ -1,0 +1,13 @@
+# Baked into the image as /etc/aoc-clang-format (aoc fmt). Matches the gallery's style:
+# 4-space indent, wide lines, short if/loop bodies may stay on one line.
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4
+DerivePointerAlignment: false
+PointerAlignment: Left
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortCaseLabelsOnASingleLine: true
+IncludeBlocks: Preserve

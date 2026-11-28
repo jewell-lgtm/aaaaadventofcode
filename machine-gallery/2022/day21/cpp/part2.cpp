@@ -69,8 +69,7 @@ aoc::Answer solve(std::string_view input) {
         auto rest = line.substr(6);
         if (std::isalpha(static_cast<unsigned char>(rest[0])))
             jobs[name] = Expr{std::string(rest.substr(0, 4)), rest[5], std::string(rest.substr(7, 4))};
-        else
-            jobs[name] = aoc::num(rest);
+        else jobs[name] = aoc::num(rest);
     }
     const auto& root = std::get<Expr>(jobs.at("root"));
     return has_human(jobs, root.left) ? solve_for(jobs, root.left, eval(jobs, root.right))

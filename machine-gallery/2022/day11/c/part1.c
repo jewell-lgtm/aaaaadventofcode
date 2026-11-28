@@ -10,8 +10,8 @@ enum { MAX_MONKEYS = 16, MAX_ITEMS = 128, ROUNDS = 20 };
 typedef struct {
     long long items[MAX_ITEMS];
     int count;
-    char op;           // '+' or '*'
-    long long operand; // 0 means "old"
+    char op;            // '+' or '*'
+    long long operand;  // 0 means "old"
     long long divisor;
     int if_true, if_false;
     long long inspected;

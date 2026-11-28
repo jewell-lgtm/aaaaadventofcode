@@ -3,8 +3,8 @@
 #include <cctype>
 #include <charconv>
 #include <concepts>
-#include <ranges>
 #include <cstdlib>
+#include <ranges>
 #include <string>
 #include <string_view>
 #include <vector>

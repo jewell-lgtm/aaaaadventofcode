@@ -5,5 +5,6 @@
   "solution": { "1": "part1.d", "2": "part2.d" },
   "build": "mkdir -p .build && { [ -f .build/main ] && [ -z \"$(find . -maxdepth 1 -name '*.d' -newer .build/main)\" ]; } || ldc2 -O2 -of=.build/main -od=.build *.d",
   "run": ".build/main",
-  "ignore": [".build/"]
+  "ignore": [".build/"],
+  "format": "dfmt --brace_style=otbs --soft_max_line_length=100 --max_line_length=120"
 }

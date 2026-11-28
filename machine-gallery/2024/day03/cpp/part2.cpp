@@ -9,7 +9,8 @@ aoc::Answer solve(std::string_view input) {
     std::string text{input};
     long total = 0;
     bool enabled = true;
-    for (const auto& m : std::ranges::subrange(std::sregex_iterator(text.begin(), text.end(), instruction), std::sregex_iterator())) {
+    for (const auto& m :
+         std::ranges::subrange(std::sregex_iterator(text.begin(), text.end(), instruction), std::sregex_iterator())) {
         if (m[0] == "do()") enabled = true;
         else if (m[0] == "don't()") enabled = false;
         else if (enabled) total += std::stol(m[1]) * std::stol(m[2]);

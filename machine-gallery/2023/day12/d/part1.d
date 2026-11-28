@@ -6,7 +6,8 @@ import std.algorithm, std.array, std.conv, std.string, std.typecons;
 
 long arrangements(string springs, int[] groups) {
     auto memo = new long[][](springs.length + 1, groups.length + 1);
-    foreach (ref row; memo) row[] = -1;
+    foreach (ref row; memo)
+        row[] = -1;
 
     // Can a run of n damaged springs start at i (and be followed by a gap)?
     bool fits(size_t i, size_t n) {
@@ -15,10 +16,13 @@ long arrangements(string springs, int[] groups) {
     }
 
     long count(size_t i, size_t g) {
-        if (i >= springs.length) return g == groups.length;
-        if (memo[i][g] >= 0) return memo[i][g];
+        if (i >= springs.length)
+            return g == groups.length;
+        if (memo[i][g] >= 0)
+            return memo[i][g];
         long ways = 0;
-        if (springs[i] != '#') ways += count(i + 1, g); // operational
+        if (springs[i] != '#')
+            ways += count(i + 1, g); // operational
         if (springs[i] != '.' && g < groups.length && fits(i, groups[g]))
             ways += count(i + groups[g] + 1, g + 1); // start a damaged run here
         return memo[i][g] = ways;
@@ -33,5 +37,9 @@ auto parseRecord(string line) {
 }
 
 auto solve(string input) {
-    return input.strip.splitLines.map!parseRecord.map!(r => arrangements(r[0], r[1])).sum;
+    return input.strip
+        .splitLines
+        .map!parseRecord
+        .map!(r => arrangements(r[0], r[1]))
+        .sum;
 }

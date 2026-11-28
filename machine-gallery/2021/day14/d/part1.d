@@ -8,10 +8,12 @@ long polymerStrength(string input, int steps) {
     auto sections = input.strip.split("\n\n");
     auto polymer = sections[0];
     char[string] rules;
-    foreach (line; sections[1].splitLines) rules[line[0 .. 2]] = line[6];
+    foreach (line; sections[1].splitLines)
+        rules[line[0 .. 2]] = line[6];
 
     long[string] pairs;
-    foreach (i; 0 .. polymer.length - 1) pairs[polymer[i .. i + 2]]++;
+    foreach (i; 0 .. polymer.length - 1)
+        pairs[polymer[i .. i + 2]]++;
     foreach (_; 0 .. steps) {
         long[string] next;
         foreach (pair, n; pairs) {
@@ -27,7 +29,8 @@ long polymerStrength(string input, int steps) {
 
     // Every element is the first letter of exactly one pair, except the last one.
     long[char] counts = [polymer[$ - 1]: 1];
-    foreach (pair, n; pairs) counts[pair[0]] += n;
+    foreach (pair, n; pairs)
+        counts[pair[0]] += n;
     return counts.values.maxElement - counts.values.minElement;
 }
 

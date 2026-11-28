@@ -41,7 +41,8 @@ long monkey_business(std::vector<Monkey> monkeys, int rounds, const std::functio
             inspected[i] += static_cast<long>(items.size());
             for (long worry : items) {
                 worry = relief(monkeys[i].operation(worry));
-                monkeys[worry % monkeys[i].divisor == 0 ? monkeys[i].if_true : monkeys[i].if_false].items.push_back(worry);
+                monkeys[worry % monkeys[i].divisor == 0 ? monkeys[i].if_true : monkeys[i].if_false].items.push_back(
+                    worry);
             }
         }
     }

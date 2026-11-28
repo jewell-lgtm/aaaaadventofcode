@@ -3,7 +3,9 @@
 #include <stddef.h>
 
 // What solve() returns: build it with aoc_int(42) or aoc_str("CMZ").
-typedef struct { char text[256]; } answer;
+typedef struct {
+    char text[256];
+} answer;
 
 answer solve(char *input);
 answer aoc_int(long long n);

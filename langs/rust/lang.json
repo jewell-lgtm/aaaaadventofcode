@@ -6,5 +6,6 @@
   "build": "cargo build --release --offline -q",
   "run": "target/release/main",
   "caches": { "/usr/local/cargo/registry": "cargo-registry" },
-  "ignore": ["target/", "Cargo.lock"]
+  "ignore": ["target/", "Cargo.lock"],
+  "format": "rustfmt --edition 2024"
 }

@@ -11,7 +11,8 @@ long[] entries(string input) {
 auto solve(string input) {
     bool[long] seen;
     foreach (n; entries(input)) {
-        if (2020 - n in seen) return n * (2020 - n);
+        if (2020 - n in seen)
+            return n * (2020 - n);
         seen[n] = true;
     }
     throw new Exception("no pair sums to 2020");
