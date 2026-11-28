@@ -1,33 +1,23 @@
-import { mkdirSync, writeFileSync } from "fs";
-import { dirname, join } from "path";
+import { writeFileSync } from "fs";
+import { join } from "path";
 import * as api from "./api";
-import { exampleInput, loadExamples, saveExamples, writeExampleFile, type Example } from "./examples";
+import { exampleInput, loadExamples, saveExamples, type Example } from "./examples";
 import { acceptedAnswers, extractExamples, title, toMarkdown } from "./puzzle";
 import { dayDir, loadDay, saveDay, type Target } from "./store";
 import { c, say, warn } from "./ui";
 
 /**
  * Merge freshly extracted examples into examples.toml without clobbering your edits. Matches by input text.
- * Example inputs are puzzle text, so they only ever live in gitignored examples/N.txt files, never inline
- * in examples.toml (which is committed). On a fresh clone the files are missing: auto-extracted entries
- * are restored from the puzzle page in extraction order.
+ * Inputs are stored inline (one file to edit). examples.toml is therefore puzzle text and gitignored;
+ * a fresh clone simply re-extracts it from the puzzle page.
  */
 export function mergeExamples(
   existing: Example[],
   found: ReturnType<typeof extractExamples>,
-  io: { read: (e: Example) => string | undefined; write: (n: number, text: string) => string; restore: (path: string, text: string) => void },
+  read: (e: Example) => string | undefined,
 ): { examples: Example[]; added: number } {
   const examples = existing.map((e) => ({ ...e }));
-  let autoIndex = 0;
-  const texts = examples.map((e) => {
-    const text = io.read(e);
-    const k = e.auto ? autoIndex++ : -1;
-    if (text === undefined && e.input && k >= 0 && found[k]) {
-      io.restore(e.input, found[k].text);
-      return found[k].text;
-    }
-    return text;
-  });
+  const texts = examples.map(read);
   let added = 0;
   for (const f of found) {
     const i = texts.indexOf(f.text);
@@ -36,8 +26,7 @@ export function mergeExamples(
       if (f.part2 && !examples[i].part2) examples[i].part2 = f.part2;
       continue;
     }
-    const n = examples.length + 1;
-    examples.push({ input: io.write(n, f.text), part1: f.part1 ?? "", part2: f.part2 ?? "", auto: true });
+    examples.push({ text: f.text, part1: f.part1 ?? "", part2: f.part2 ?? "", auto: true });
     texts.push(f.text);
     added++;
   }
@@ -65,19 +54,12 @@ export async function syncPuzzle(t: Target, refresh = false): Promise<void> {
   saveDay(state);
 
   const found = extractExamples(html);
-  const { examples, added } = mergeExamples(loadExamples(t.year, t.day), found, {
-    read: (e) => {
-      try {
-        return exampleInput(t.year, t.day, e);
-      } catch {
-        return undefined;
-      }
-    },
-    write: (n, text) => writeExampleFile(t.year, t.day, n, text),
-    restore: (path, text) => {
-      mkdirSync(dirname(join(dayDir(t.year, t.day), path)), { recursive: true });
-      writeFileSync(join(dayDir(t.year, t.day), path), text);
-    },
+  const { examples, added } = mergeExamples(loadExamples(t.year, t.day), found, (e) => {
+    try {
+      return exampleInput(t.year, t.day, e);
+    } catch {
+      return undefined;
+    }
   });
   saveExamples(t.year, t.day, examples);
   if (added) say(c.dim(`✦ ${added} example(s) → examples.toml`));

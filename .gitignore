@@ -45,3 +45,5 @@ machine-gallery/**/bin/
 solutions/**/bin/
 machine-gallery/**/build/
 solutions/**/build/
+solutions/**/examples.toml
+machine-gallery/**/examples.toml

@@ -38,18 +38,18 @@ describe("list examples", () => {
 });
 
 describe("mergeExamples", () => {
-  const io = { read: (e: { text?: string; input?: string }) => e.text ?? `file:${e.input}`, write: (n: number) => `examples/${n}.txt`, restore: () => {} };
-  test("keeps your edits, fills blanks, appends new", () => {
+  const read = (e: { text?: string; input?: string }) => e.text ?? `file:${e.input}`;
+  test("keeps your edits, fills blanks, appends new examples inline", () => {
     const existing = [{ text: "abc", part1: "7", part2: "", auto: false }];
     const found = [
       { text: "abc", part1: "1", part2: "2", confident: true, constantsDiffer: false },
       { text: "x\ny", part1: "3", confident: true, constantsDiffer: false },
     ];
-    const { examples, added } = mergeExamples(existing, found, io);
+    const { examples, added } = mergeExamples(existing, found, read);
     expect(added).toBe(1);
     expect(examples).toEqual([
       { text: "abc", part1: "7", part2: "2", auto: false },
-      { input: "examples/2.txt", part1: "3", part2: "", auto: true },
+      { text: "x\ny", part1: "3", part2: "", auto: true },
     ]);
   });
 });

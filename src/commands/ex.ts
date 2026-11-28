@@ -1,5 +1,5 @@
 import type { Args } from "../args";
-import { exampleInput, loadExamples, saveExamples, writeExampleFile } from "../examples";
+import { exampleInput, loadExamples, saveExamples } from "../examples";
 import type { Target } from "../store";
 import { c, result } from "../ui";
 
@@ -17,7 +17,7 @@ export async function exCommand(t: Target, args: Args) {
     const text = await Bun.stdin.text();
     if (!text.trim()) throw Object.assign(new Error("example input comes from stdin, e.g. pbpaste | aoc ex add p1 42"), { name: "AocError" });
     const n = examples.length + 1;
-    examples.push({ input: writeExampleFile(t.year, t.day, n, text), [`part${part}`]: answer, auto: false });
+    examples.push({ text, [`part${part}`]: answer, auto: false });
     saveExamples(t.year, t.day, examples);
     return result({ ...t, added: n }, c.green(`✦ example ${n}: part ${part} → ${answer}`));
   }

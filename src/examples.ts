@@ -37,7 +37,7 @@ export function exampleInput(year: number, day: number, ex: Example): string {
   if (ex.text !== undefined) return ex.text;
   if (!ex.input) throw new Error("example has neither input nor text");
   const file = join(dayDir(year, day), ex.input);
-  if (!existsSync(file)) throw new Error(`${ex.input} is missing (fresh clone?). Run :Aoc puzzle -f / aoc puzzle -f to restore it from the puzzle page.`);
+  if (!existsSync(file)) throw new Error(`${ex.input} (from examples.toml) doesn't exist`);
   return readFileSync(file, "utf8");
 }
 
@@ -51,13 +51,14 @@ function inlineTable(o: Record<string, unknown>): string {
 
 /** Top of every examples.toml: what an entry looks like, since you'll be adding/fixing them by hand. */
 export const EXAMPLES_HEADER = `# Tests for \`:Aoc test\`. Filled from the puzzle text; edit freely, aoc never overwrites your values.
+# This file contains puzzle text, so it's gitignored (a fresh clone re-extracts it from the puzzle page).
 #
 # One [[example]] block per test. Every field:
 #
 # [[example]]
-# input = "examples/3.txt"          # input file, relative to this day dir (examples/ is gitignored:
-#                                   #   example inputs are puzzle text and must not be committed)
-# text = """1,2,3"""                # …or inline, for tests you invent yourself (this file IS committed)
+# text = """1,2,3"""                # the example input; multi-line is fine:  text = """line 1
+#                                   #   line 2"""
+# input = "my-big-example.txt"      # …or a file instead, relative to this day dir
 # part1 = "6"                       # expected answer for part 1 ("" = don't check part 1)
 # part2 = "36"                      # expected answer for part 2 ("" = don't check part 2)
 # args = { size = 7, steps = 12 }   # constants that differ in the example: read with arg("size", 71)
