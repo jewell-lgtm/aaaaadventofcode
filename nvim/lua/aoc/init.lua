@@ -6,6 +6,7 @@ M.config = {
   cmd = 'aoc',
   root = vim.fn.expand '~/Code/jewell-lgtm/aaaaadventofcode',
   test_on_save = true, -- inline results after every save in a solutions file; toggle with :Aoc watch
+  popup_on_save = true, -- …plus the results float, without stealing the cursor
   -- :Aoc opens the reading tab for a part you haven't started, the coding tab once you have.
   -- 'auto' | 'read' | 'code'
   open_mode = 'auto',
@@ -62,7 +63,10 @@ function M.cli(args, cb, opts)
   end)
 end
 
-local function float(lines, title, hl)
+--- opts.focus = false: show without taking the cursor; closes on your next move/keystroke.
+local function float(lines, title, hl, opts)
+  opts = opts or {}
+  local focus = opts.focus ~= false
   if state.float and vim.api.nvim_win_is_valid(state.float) then
     pcall(vim.api.nvim_win_close, state.float, true) -- one result at a time
   end
@@ -80,7 +84,8 @@ local function float(lines, title, hl)
     rows = rows + math.max(1, math.ceil(vim.fn.strdisplaywidth(l) / math.max(width - 2, 1)))
   end
   local height = math.min(rows, math.floor(vim.o.lines * 0.7))
-  local win = vim.api.nvim_open_win(buf, true, {
+  local from_buf = vim.api.nvim_get_current_buf()
+  local win = vim.api.nvim_open_win(buf, focus, {
     relative = 'editor',
     row = math.floor((vim.o.lines - height) / 2) - 1,
     col = math.floor((vim.o.columns - width) / 2),
@@ -102,15 +107,17 @@ local function float(lines, title, hl)
     vim.keymap.set('n', key, '<cmd>close<cr>', { buffer = buf, nowait = true })
   end
   -- results are transient: close when you move away, and when the next result replaces this one
-  vim.api.nvim_create_autocmd('WinLeave', {
-    buffer = buf,
-    once = true,
-    callback = function()
-      vim.schedule(function()
-        pcall(vim.api.nvim_win_close, win, true)
-      end)
-    end,
-  })
+  local close = function()
+    vim.schedule(function()
+      pcall(vim.api.nvim_win_close, win, true)
+    end)
+    return true -- removes the autocmd
+  end
+  if focus then
+    vim.api.nvim_create_autocmd('WinLeave', { buffer = buf, once = true, callback = close })
+  else
+    vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI', 'InsertEnter', 'BufWritePre', 'BufLeave' }, { buffer = from_buf, once = true, callback = close })
+  end
   state.float = win
   return buf
 end
@@ -356,39 +363,39 @@ function M.refresh()
   end, { silent = true })
 end
 
+--- Results float + quickfix for a test run. opts.focus = false for the automatic on-save popup.
+local function render_test(r, opts)
+  local lines = {}
+  local qf = {}
+  for _, e in ipairs(r.examples) do
+    table.insert(lines, ('%s example %d  want %s  got %s  %s%s'):format(e.pass and '✓' or '✗', e.index, e.expected, e.answer or 'error', ms(e.ms), e.auto and '  (auto)' or ''))
+    if not e.pass or vim.trim(e.log or '') ~= '' then
+      log_lines(e.log, lines)
+    end
+    if not e.pass and state.info then
+      table.insert(qf, {
+        filename = state.info.examples,
+        lnum = example_line(state.info.examples, e.index),
+        text = ('example %d: want %s got %s'):format(e.index, e.expected, e.answer or 'error'),
+      })
+    end
+  end
+  vim.fn.setqflist(qf, 'r')
+  vim.fn.setqflist({}, 'a', { title = 'aoc test' })
+  local title = ('%d/%d · part %d · %s'):format(r.year, r.day, r.part, r.lang)
+  if r.pass and M.config.quiet_pass then
+    return notify('✓ all examples pass · ' .. title)
+  end
+  float(lines, (r.pass and '✓ ' or '✗ ') .. title, r.pass and 'DiagnosticOk' or 'DiagnosticError', opts)
+end
+
 function M.test(fargs)
   M.cli(vim.list_extend({ 'test' }, fargs or {}), function(r)
-    local lines = {}
-    local qf = {}
     if not r.examples or #r.examples == 0 then
       notify(('No part %d examples with expected answers. Edit examples.toml (:Aoc examples)'):format(r.part), vim.log.levels.WARN)
       return
     end
-    for _, e in ipairs(r.examples) do
-      table.insert(lines, ('%s example %d  want %s  got %s  %s%s'):format(e.pass and '✓' or '✗', e.index, e.expected, e.answer or 'error', ms(e.ms), e.auto and '  (auto)' or ''))
-      if not e.pass or vim.trim(e.log or '') ~= '' then
-        log_lines(e.log, lines)
-      end
-      if not e.pass and state.info then
-        table.insert(qf, {
-          filename = state.info.examples,
-          lnum = example_line(state.info.examples, e.index),
-          text = ('example %d: want %s got %s'):format(e.index, e.expected, e.answer or 'error'),
-        })
-      end
-    end
-    vim.fn.setqflist(qf, 'r')
-    vim.fn.setqflist({}, 'a', { title = 'aoc test' })
-    local title = ('%d/%d · part %d · %s'):format(r.year, r.day, r.part, r.lang)
-    if r.pass then
-      if M.config.quiet_pass then
-        notify('✓ all examples pass · ' .. title)
-      else
-        float(lines, '✓ ' .. title, 'DiagnosticOk')
-      end
-    else
-      float(lines, '✗ ' .. title, 'DiagnosticError')
-    end
+    render_test(r)
   end)
 end
 
@@ -676,6 +683,9 @@ function M.inline_test(buf)
       show(buf, line, ('✗ %d/%d examples (want %s got %s · ex %d)'):format(passed, total, first_fail.expected, first_fail.answer or 'error', first_fail.index), 'DiagnosticError')
     end
     vim.diagnostic.set(ns, buf, diags, { virtual_text = false })
+    if M.config.popup_on_save and vim.api.nvim_get_current_buf() == buf then
+      render_test(r, { focus = false })
+    end
   end, { cwd = vim.fs.dirname(file), silent = true, on_error = function(msg)
     pending[buf] = nil
     show(buf, line, '✗ ' .. (vim.split(msg, '\n')[1] or 'error'):sub(1, 100), 'DiagnosticError')
