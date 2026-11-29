@@ -5,7 +5,7 @@ local M = {}
 M.config = {
   cmd = 'aoc',
   root = vim.fn.expand '~/Code/jewell-lgtm/aaaaadventofcode',
-  test_on_save = false, -- toggle with :Aoc watch
+  test_on_save = true, -- inline results after every save in a solutions file; toggle with :Aoc watch
   -- :Aoc opens the reading tab for a part you haven't started, the coding tab once you have.
   -- 'auto' | 'read' | 'code'
   open_mode = 'auto',
@@ -45,10 +45,12 @@ function M.cli(args, cb, opts)
       local lines = vim.split(vim.trim(res.stdout or ''), '\n')
       local ok, data = pcall(vim.json.decode, lines[#lines] or '')
       if not ok or type(data) ~= 'table' then
+        if opts.on_error then return opts.on_error((res.stderr or '') .. (res.stdout or '')) end
         notify(('aoc %s failed:\n%s%s'):format(table.concat(args, ' '), res.stdout or '', res.stderr or ''), vim.log.levels.ERROR)
         return
       end
       if data.error then
+        if opts.on_error then return opts.on_error(data.error) end
         notify(data.error, vim.log.levels.ERROR)
         return
       end
@@ -335,10 +337,10 @@ function M.open(fargs)
     if mode == 'auto' then
       mode = started(info) and 'code' or 'read'
     end
-    -- Always build all three tabs (1 read · 2 code · 3 exec), then land on the right one.
+    -- Build both tabs (1 read · 2 code), then land on the right one. Test results show inline
+    -- in the code after every save; :Aoc exec still opens a watch terminal tab on demand.
     M.code()
     M.read()
-    M.exec { background = true }
     if mode == 'code' then
       M.code()
     end
@@ -595,6 +597,91 @@ function M.gallery(fargs)
     :find()
 end
 
+-- ── inline results: after each save, a summary next to `solve`, failures as diagnostics ──
+
+local ns = vim.api.nvim_create_namespace 'aoc_inline'
+
+--- The line to hang results on: the definition of solve/part1/part2 (any language), else line 1.
+local function anchor_line(buf, part)
+  local defs = { 'def ', 'sub ', 'fn ', 'func ', 'defn ', 'function ', 'let ', 'static ', 'fun ', 'proc ', 'pub fn ', '%-spec ' }
+  for i, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, -1, false)) do
+    local lower = line:lower()
+    if lower:find('part' .. part, 1, true) or lower:find('solve', 1, true) then
+      for _, d in ipairs(defs) do
+        if lower:find(d, 1, true) or lower:match '^%s*solve' or lower:match('^%s*part' .. part) then
+          return i - 1
+        end
+      end
+    end
+  end
+  return 0
+end
+
+local function show(buf, line, text, hl)
+  if not vim.api.nvim_buf_is_valid(buf) then return end
+  vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
+  vim.api.nvim_buf_set_extmark(buf, ns, line, 0, { virt_text = { { '  ' .. text, hl } }, virt_text_pos = 'eol', hl_mode = 'combine' })
+end
+
+local pending = {}
+function M.inline_test(buf)
+  if pending[buf] == 'running' then
+    pending[buf] = 'again' -- saved mid-run: rerun once this one finishes
+    return
+  end
+  pending[buf] = 'running'
+  local file = vim.api.nvim_buf_get_name(buf)
+  local info = state.info
+  local part = info and info.part or 1
+  local line = anchor_line(buf, part)
+  show(buf, line, '⏳ testing…', 'Comment')
+  M.cli({ 'test' }, function(r)
+    local again = pending[buf] == 'again'
+    pending[buf] = nil
+    if again then return M.inline_test(buf) end
+    if not vim.api.nvim_buf_is_valid(buf) then return end
+    line = anchor_line(buf, r.part or part)
+    local diags = {}
+    if not r.examples or #r.examples == 0 then
+      show(buf, line, ('· no part %d examples with answers (:Aoc examples)'):format(r.part or part), 'Comment')
+      vim.diagnostic.set(ns, buf, {})
+      return
+    end
+    local passed, first_fail = 0, nil
+    for _, e in ipairs(r.examples) do
+      if e.pass then
+        passed = passed + 1
+      else
+        first_fail = first_fail or e
+      end
+      local log = vim.trim(e.log or '')
+      if not e.pass or log ~= '' then
+        table.insert(diags, {
+          lnum = line,
+          col = 0,
+          severity = e.pass and vim.diagnostic.severity.HINT or vim.diagnostic.severity.ERROR,
+          source = 'aoc',
+          message = ('ex %d: %s%s'):format(
+            e.index,
+            e.pass and ('✓ ' .. e.expected) or ('want ' .. e.expected .. ' got ' .. (e.answer or 'error')),
+            log ~= '' and ('\n' .. log) or ''
+          ),
+        })
+      end
+    end
+    local total = #r.examples
+    if passed == total then
+      show(buf, line, ('✓ %d/%d examples'):format(passed, total), 'DiagnosticOk')
+    else
+      show(buf, line, ('✗ %d/%d examples (want %s got %s · ex %d)'):format(passed, total, first_fail.expected, first_fail.answer or 'error', first_fail.index), 'DiagnosticError')
+    end
+    vim.diagnostic.set(ns, buf, diags, { virtual_text = false })
+  end, { cwd = vim.fs.dirname(file), silent = true, on_error = function(msg)
+    pending[buf] = nil
+    show(buf, line, '✗ ' .. (vim.split(msg, '\n')[1] or 'error'):sub(1, 100), 'DiagnosticError')
+  end })
+end
+
 -- ── menu: the one keymap ─────────────────────────────────────────────────
 
 --- Every action in one picker (vim.ui.select, so snacks/telescope styling applies). Most useful first.
@@ -669,8 +756,8 @@ function M.setup(opts)
     group = group,
     pattern = M.config.root .. '/solutions/*',
     callback = function()
-      if state.watch and not state.running then
-        M.test {}
+      if state.watch then
+        M.inline_test(vim.api.nvim_get_current_buf())
       end
     end,
   })

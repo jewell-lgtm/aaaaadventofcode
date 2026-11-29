@@ -34,6 +34,7 @@ describe("list examples", () => {
       { text: "bbb", part1: "-3", part2: undefined },
       { text: "b", part1: undefined, part2: "1" },
       { text: "ababb", part1: undefined, part2: "5" },
+      { text: "qqzrq", part1: undefined, part2: undefined }, // `qq` is a quote from the input, not an answer
     ]);
   });
 });

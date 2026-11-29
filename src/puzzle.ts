@@ -98,7 +98,13 @@ function listExamples(a: string): Found[] {
     while (i + 1 < codes.length && /^(,\s*|\s*(,\s*)?(and|or)\s+)$/.test(li.slice(codes[i].index! + codes[i][0].length, codes[i + 1].index))) inputs.push(codes[++i]);
     const answer = codes[i + 1];
     if (!answer) continue;
-    for (const inp of inputs) out.push({ text: decode(inp[1]), answer: decode(answer[1]), confident: true });
+    for (const inp of inputs) {
+      const text = decode(inp[1]);
+      const ans = decode(answer[1]);
+      // "`qjhvhtzx…` is nice because it has a pair (`qj`)": a quoted fragment of the input, not its answer
+      const quote = ans.length < text.length && text.includes(ans);
+      out.push({ text, answer: quote ? undefined : ans, confident: !quote });
+    }
   }
   return out;
 }
