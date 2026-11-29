@@ -61,6 +61,9 @@ function M.cli(args, cb, opts)
 end
 
 local function float(lines, title, hl)
+  if state.float and vim.api.nvim_win_is_valid(state.float) then
+    pcall(vim.api.nvim_win_close, state.float, true) -- one result at a time
+  end
   local buf = vim.api.nvim_create_buf(false, true)
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
   vim.bo[buf].bufhidden = 'wipe'
@@ -96,6 +99,17 @@ local function float(lines, title, hl)
   for _, key in ipairs { 'q', '<Esc>', '<CR>' } do
     vim.keymap.set('n', key, '<cmd>close<cr>', { buffer = buf, nowait = true })
   end
+  -- results are transient: close when you move away, and when the next result replaces this one
+  vim.api.nvim_create_autocmd('WinLeave', {
+    buffer = buf,
+    once = true,
+    callback = function()
+      vim.schedule(function()
+        pcall(vim.api.nvim_win_close, win, true)
+      end)
+    end,
+  })
+  state.float = win
   return buf
 end
 
