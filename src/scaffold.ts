@@ -24,7 +24,7 @@ export function untouched(t: Target, lang: Lang, part: 1 | 2): boolean {
  */
 export function carryPart1(t: Target, lang: Lang): boolean {
   const [from, to] = [join(langDir(t, lang), lang.solution[1]), join(langDir(t, lang), lang.solution[2])];
-  if (from === to || !existsSync(from) || !untouched(t, lang, 2) || untouched(t, lang, 1)) return false;
+  if (lang.carry === false || from === to || !existsSync(from) || !untouched(t, lang, 2) || untouched(t, lang, 1)) return false;
   const text = readFileSync(from, "utf8").replace(/\b(part|Part|PART)(_?)1\b/g, "$1$22");
   writeFileSync(to, text);
   return true;

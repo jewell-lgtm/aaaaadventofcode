@@ -35,6 +35,11 @@ export interface Lang {
   format?: string;
   /** Container path → named volume suffix, for package/build caches. */
   caches?: Record<string, string>;
+  /**
+   * Start part 2 as a copy of part 1 (default true). false when both part files share one namespace
+   * (Go's `package main`): a copy would redeclare every helper; part 2 calls part 1's helpers instead.
+   */
+  carry?: boolean;
   /** Paths (relative to lang dir) to gitignore: build outputs. */
   ignore?: string[];
 }
