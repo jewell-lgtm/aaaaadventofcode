@@ -1,0 +1,24 @@
+{
+  "year": 2015,
+  "day": 6,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "377891",
+          "verdict": "correct",
+          "at": "2026-11-29T02:32:17.673Z"
+        }
+      ],
+      "answer": "377891",
+      "solvedAt": "2026-11-29T02:32:17.673Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-11-29T01:46:42.475Z",
+  "title": "Probably a Fire Hazard",
+  "langReason": "JEV pick (confidence 0.45; skipped recent: perl, go, clojure)",
+  "lang": "octave"
+}
