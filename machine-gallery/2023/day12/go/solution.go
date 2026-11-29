@@ -1,11 +1,13 @@
-// Count arrangements with a memoised recursion over (position, group index).
-// The memo is a 2D slice; a recursive closure keeps it in scope.
 package main
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 )
+
+// Count arrangements with a memoised recursion over (position, group index).
+// The memo is a 2D slice; a recursive closure keeps it in scope.
 
 func part1(input string) any {
 	total := 0
@@ -65,4 +67,16 @@ func arrangements(springs string, groups []int) int {
 		return ways
 	}
 	return count(0, 0)
+}
+
+// Unfold each record five times; the memoised count handles the blow-up.
+
+func part2(input string) any {
+	total := 0
+	for _, line := range strings.Split(strings.TrimSpace(input), "\n") {
+		springs, groups := parseRecord(line)
+		unfolded := strings.Join(slices.Repeat([]string{springs}, 5), "?")
+		total += arrangements(unfolded, slices.Repeat(groups, 5))
+	}
+	return total
 }

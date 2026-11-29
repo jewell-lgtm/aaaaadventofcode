@@ -1,5 +1,3 @@
-// Parse each monkey block into a struct holding a closure for its operation,
-// then simulate rounds. Worry relief is a func parameter so part 2 can swap it.
 package main
 
 import (
@@ -8,6 +6,9 @@ import (
 	"strconv"
 	"strings"
 )
+
+// Parse each monkey block into a struct holding a closure for its operation,
+// then simulate rounds. Worry relief is a func parameter so part 2 can swap it.
 
 type monkey struct {
 	items           []int
@@ -74,4 +75,16 @@ func monkeyBusiness(monkeys []monkey, rounds int, relief func(int) int) int {
 	}
 	slices.Sort(inspected)
 	return inspected[len(inspected)-1] * inspected[len(inspected)-2]
+}
+
+// No relief, 10000 rounds: keep worry modulo the product of all divisors, which
+// preserves every divisibility test while keeping numbers inside an int.
+
+func part2(input string) any {
+	monkeys := parseMonkeys(input)
+	modulus := 1
+	for _, m := range monkeys {
+		modulus *= m.divisor
+	}
+	return monkeyBusiness(monkeys, 10000, func(w int) int { return w % modulus })
 }

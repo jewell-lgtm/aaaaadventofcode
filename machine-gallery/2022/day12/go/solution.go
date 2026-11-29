@@ -1,9 +1,12 @@
+package main
+
+import (
+	"strings"
+)
+
 // BFS on the grid, run backwards from E so both parts share one search:
 // a step q→p is legal when p is at most one higher than q.
 // Plain slices as the queue and the visited grid; no containers needed.
-package main
-
-import "strings"
 
 type point struct{ r, c int }
 
@@ -64,4 +67,11 @@ func (h heightmap) stepsFromEnd(done func(point) bool) int {
 		}
 	}
 	return -1
+}
+
+// Same backwards BFS from E; stop at the first square of elevation 'a'.
+
+func part2(input string) any {
+	h := parseHeightmap(input)
+	return h.stepsFromEnd(func(p point) bool { return h.grid[p.r][p.c] == 'a' })
 }

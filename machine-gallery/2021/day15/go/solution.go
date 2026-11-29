@@ -1,5 +1,3 @@
-// Dijkstra with container/heap. Go's heap wants a type implementing heap.Interface,
-// which is a few lines of boilerplate but keeps the search loop itself plain.
 package main
 
 import (
@@ -7,6 +5,9 @@ import (
 	"math"
 	"strings"
 )
+
+// Dijkstra with container/heap. Go's heap wants a type implementing heap.Interface,
+// which is a few lines of boilerplate but keeps the search loop itself plain.
 
 type cave [][]int
 
@@ -79,4 +80,10 @@ func (q *queue) Pop() any {
 	last := old[len(old)-1]
 	*q = old[:len(old)-1]
 	return last
+}
+
+// Same Dijkstra; the full map is the input tiled 5×5, computed on the fly by risk().
+
+func part2(input string) any {
+	return parseCave(input).lowestTotalRisk(5)
 }

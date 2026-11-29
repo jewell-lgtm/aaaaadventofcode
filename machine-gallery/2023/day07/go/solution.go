@@ -1,5 +1,3 @@
-// Each hand gets a sort key: its card-count shape (e.g. [3 2] for a full house)
-// then its card values. slices.SortFunc + cmp.Or chain the two comparisons.
 package main
 
 import (
@@ -8,6 +6,9 @@ import (
 	"strconv"
 	"strings"
 )
+
+// Each hand gets a sort key: its card-count shape (e.g. [3 2] for a full house)
+// then its card values. slices.SortFunc + cmp.Or chain the two comparisons.
 
 func part1(input string) any {
 	return totalWinnings(input, "23456789TJQKA", false)
@@ -62,4 +63,10 @@ func shapeOf(cards string, jokers bool) []int {
 	}
 	shape[0] += wild
 	return shape
+}
+
+// Jokers: J is the weakest card for ties but joins the largest group when typing a hand.
+
+func part2(input string) any {
+	return totalWinnings(input, "J23456789TQKA", true)
 }

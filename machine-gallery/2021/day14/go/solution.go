@@ -1,5 +1,3 @@
-// Track pair frequencies instead of the polymer itself: each step maps every
-// pair AB (with rule AB -> C) to AC and CB. Maps keyed by 2-char strings.
 package main
 
 import (
@@ -7,6 +5,9 @@ import (
 	"slices"
 	"strings"
 )
+
+// Track pair frequencies instead of the polymer itself: each step maps every
+// pair AB (with rule AB -> C) to AC and CB. Maps keyed by 2-char strings.
 
 func part1(input string) any {
 	return polymerStrength(input, 10)
@@ -44,4 +45,10 @@ func polymerStrength(input string, steps int) int {
 	}
 	totals := slices.Collect(maps.Values(counts))
 	return slices.Max(totals) - slices.Min(totals)
+}
+
+// 40 steps would make a polymer of ~20 trillion elements; pair counts don't care.
+
+func part2(input string) any {
+	return polymerStrength(input, 40)
 }

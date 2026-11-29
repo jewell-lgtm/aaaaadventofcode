@@ -323,7 +323,8 @@ local function started(info)
   if same_file(info.solution[p], info.template[p]) then
     return false
   end
-  return not (info.part == 2 and same_file(info.solution['2'], info.solution['1']))
+  -- (one file for both parts, e.g. Go's solution.go: part 2 can't be "still a copy" of part 1)
+  return not (info.part == 2 and info.solution['2'] ~= info.solution['1'] and same_file(info.solution['2'], info.solution['1']))
 end
 
 --- :Aoc [target]: start/resume a day. Coding tab first (Tab/S-Tab switch), reading tab on top if you haven't started.
