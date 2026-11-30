@@ -774,6 +774,7 @@ function M.setup(opts)
   -- Agent-written reference code: read-only, labelled, never mistaken for yours.
   vim.api.nvim_create_autocmd('TabEnter', {
     group = group,
+    nested = true, -- M.code() may :edit here; without nesting the new buffer gets no FileType/LSP
     callback = function()
       local t, tabs = vim.api.nvim_get_current_tabpage(), state.tabs
       if t == tabs.read then
