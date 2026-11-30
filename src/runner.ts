@@ -20,6 +20,9 @@ export interface RunResult {
   ms: number;
 }
 
+/** A solution run longer than this is killed (default 60s). */
+const RUN_TIMEOUT_MS = (Number(process.env.AOC_TIMEOUT) || 60) * 1000;
+
 export class BuildError extends Error {
   name = "AocError";
   constructor(public lang: string, public log: string) {
@@ -126,12 +129,22 @@ export async function runner(lang: Lang, dir: string): Promise<Runner> {
     async run(input, env) {
       process.on("SIGINT", onInt);
       const t0 = performance.now();
+      // Killing `docker exec` leaves the process running inside; removing the container stops it.
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        Bun.spawnSync(["docker", "rm", "-f", container]);
+      }, RUN_TIMEOUT_MS);
       const r = await exec(lang.run, {
         stdin: input,
         env: { AOC_PART: String(env.part), AOC_ARGS: JSON.stringify(env.args ?? {}), AOC_EXAMPLE: env.example ? "1" : "0" },
       });
+      clearTimeout(timer);
       const ms = performance.now() - t0;
       process.off("SIGINT", onInt);
+      if (timedOut) {
+        return { ok: false, log: `${r.stdout}${r.stderr}\ntimed out after ${RUN_TIMEOUT_MS / 1000}s (AOC_TIMEOUT=<seconds> to change)`, code: 124, ms };
+      }
       const lines = r.stdout.trimEnd().split("\n");
       const answer = lines.pop()?.trim() || undefined;
       return { ok: r.code === 0 && answer !== undefined, answer: r.code === 0 ? answer : undefined, log: (r.code === 0 ? lines.join("\n") : r.stdout) + r.stderr, code: r.code, ms };
