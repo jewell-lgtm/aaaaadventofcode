@@ -21,5 +21,5 @@ case 'toggle'
 
   end
 
-  answer = sum(grid(:));
+  answer = sum(grid(: ));
 end
