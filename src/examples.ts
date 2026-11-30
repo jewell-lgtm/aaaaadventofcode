@@ -68,6 +68,14 @@ export const EXAMPLES_HEADER = `# Tests for \`:Aoc test\`. Filled from the puzzl
 
 `;
 
+/** Literal '''…''' when it can hold the text verbatim (backslashes and quotes stay readable, e.g.
+ *  2015 day 8's `"\\x27"`); else a basic string with every `\\` and `"` escaped, so quotes touching
+ *  the delimiters can't confuse the parser. */
+function textValue(t: string): string {
+  if (!t.includes("'''") && !t.startsWith("'") && !t.endsWith("'")) return `'''${t}'''`;
+  return `"""${t.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"""`;
+}
+
 export function serializeExamples(examples: Example[]): string {
   const head = EXAMPLES_HEADER;
   return (
@@ -76,7 +84,7 @@ export function serializeExamples(examples: Example[]): string {
       .map((e) => {
         const lines = ["[[example]]"];
         if (e.input) lines.push(`input = ${str(e.input)}`);
-        if (e.text !== undefined) lines.push(`text = """${e.text.replace(/\\/g, "\\\\").replace(/"""/g, '\\"\\"\\"')}"""`);
+        if (e.text !== undefined) lines.push(`text = ${textValue(e.text)}`);
         lines.push(`part1 = ${str(e.part1 ?? "")}`, `part2 = ${str(e.part2 ?? "")}`);
         if (e.args && Object.keys(e.args).length) lines.push(`args = ${inlineTable(e.args)}`);
         if (e.auto !== undefined) lines.push(`auto = ${e.auto}`);
