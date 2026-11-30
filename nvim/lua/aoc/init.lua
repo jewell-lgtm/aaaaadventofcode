@@ -639,10 +639,12 @@ function M.inline_test(buf)
   pending[buf] = 'running'
   local file = vim.api.nvim_buf_get_name(buf)
   local info = state.info
-  local part = info and info.part or 1
+  -- test the part this file is (Part1.hs tests part 1 even after part 1 is solved); a shared file follows the day
+  local sol = info and info.solution or {}
+  local part = (file == sol['1'] and file ~= sol['2']) and 1 or file == sol['2'] and 2 or (info and info.part or 1)
   local line = anchor_line(buf, part)
   show(buf, line, '⏳ testing…', 'Comment')
-  M.cli({ 'test' }, function(r)
+  M.cli({ 'test', 'p' .. part }, function(r)
     local again = pending[buf] == 'again'
     pending[buf] = nil
     if again then return M.inline_test(buf) end
