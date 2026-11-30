@@ -1,0 +1,24 @@
+{
+  "year": 2015,
+  "day": 7,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "3176",
+          "verdict": "correct",
+          "at": "2026-11-30T15:01:18.155Z"
+        }
+      ],
+      "answer": "3176",
+      "solvedAt": "2026-11-30T15:01:18.155Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-11-29T02:42:00.619Z",
+  "title": "Some Assembly Required",
+  "langReason": "chosen by you",
+  "lang": "ts"
+}
