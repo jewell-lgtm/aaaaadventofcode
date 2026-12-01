@@ -20,7 +20,8 @@ export interface Example {
   auto?: boolean;
 }
 
-const file = (y: number, d: number) => join(dayDir(y, d), "examples.toml");
+export const examplesFile = (y: number, d: number) => join(dayDir(y, d), "examples.toml");
+const file = examplesFile;
 
 export function loadExamples(year: number, day: number): Example[] {
   const f = file(year, day);

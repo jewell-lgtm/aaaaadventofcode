@@ -1,7 +1,8 @@
-import { writeFileSync } from "fs";
+import { createHash } from "crypto";
+import { existsSync, writeFileSync } from "fs";
 import { join } from "path";
 import * as api from "./api";
-import { exampleInput, loadExamples, saveExamples, type Example } from "./examples";
+import { exampleInput, examplesFile, loadExamples, saveExamples, type Example } from "./examples";
 import { acceptedAnswers, extractExamples, title, toMarkdown } from "./puzzle";
 import { dayDir, loadDay, saveDay, type Target } from "./store";
 import { c, say, warn } from "./ui";
@@ -11,10 +12,13 @@ import { c, say, warn } from "./ui";
  * Inputs are stored inline (one file to edit). examples.toml is therefore puzzle text and gitignored;
  * a fresh clone simply re-extracts it from the puzzle page.
  */
+export const exampleHash = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 12);
+
 export function mergeExamples(
   existing: Example[],
   found: ReturnType<typeof extractExamples>,
   read: (e: Example) => string | undefined,
+  seen: Set<string> = new Set(),
 ): { examples: Example[]; added: number } {
   const examples = existing.map((e) => ({ ...e }));
   const texts = examples.map(read);
@@ -26,6 +30,7 @@ export function mergeExamples(
       if (f.part2 && !examples[i].part2) examples[i].part2 = f.part2;
       continue;
     }
+    if (seen.has(exampleHash(f.text))) continue; // offered before and you deleted it
     examples.push({ text: f.text, part1: f.part1 ?? "", part2: f.part2 ?? "", auto: true });
     texts.push(f.text);
     added++;
@@ -51,16 +56,25 @@ export async function syncPuzzle(t: Target, refresh = false): Promise<void> {
       p.solvedAt ??= new Date().toISOString();
     }
   });
-  saveDay(state);
 
   const found = extractExamples(html);
-  const { examples, added } = mergeExamples(loadExamples(t.year, t.day), found, (e) => {
-    try {
-      return exampleInput(t.year, t.day, e);
-    } catch {
-      return undefined;
-    }
-  });
+  const hashes = found.map((f) => exampleHash(f.text));
+  // Days from before examplesSeen existed: whatever's in examples.toml now is what you kept.
+  const seen = new Set(state.examplesSeen ?? (existsSync(examplesFile(t.year, t.day)) ? hashes : []));
+  const { examples, added } = mergeExamples(
+    loadExamples(t.year, t.day),
+    found,
+    (e) => {
+      try {
+        return exampleInput(t.year, t.day, e);
+      } catch {
+        return undefined;
+      }
+    },
+    seen,
+  );
+  state.examplesSeen = [...new Set([...seen, ...hashes])];
+  saveDay(state);
   saveExamples(t.year, t.day, examples);
   if (added) say(c.dim(`✦ ${added} example(s) → examples.toml`));
   if (found.some((f) => !f.confident)) warn("some examples were extracted with low confidence. Check examples.toml before trusting `aoc test`.");

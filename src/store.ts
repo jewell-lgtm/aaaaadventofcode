@@ -36,6 +36,8 @@ export interface DayState {
   lang?: string;
   langReason?: string;
   startedAt?: string;
+  /** Hashes (not text: day.json is committed) of examples already offered, so ones you delete stay deleted. */
+  examplesSeen?: string[];
   parts: Record<Part, PartState>;
 }
 

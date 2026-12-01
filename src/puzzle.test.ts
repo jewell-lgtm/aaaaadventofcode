@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "fs";
 import { join } from "path";
 import { acceptedAnswers, extractExamples, title, toMarkdown } from "./puzzle";
-import { mergeExamples } from "./sync";
+import { exampleHash, mergeExamples } from "./sync";
 
 const fixture = (n: string) => readFileSync(join(import.meta.dir, "fixtures", n), "utf8");
 
@@ -53,6 +53,19 @@ describe("mergeExamples", () => {
       { text: "abc", part1: "7", part2: "2", auto: false },
       { text: "x\ny", part1: "3", part2: "", auto: true },
     ]);
+  });
+});
+
+describe("mergeExamples: deleted examples stay deleted", () => {
+  test("a seen example missing from examples.toml isn't re-added", () => {
+    const read = (e: { text?: string }) => e.text;
+    const found = [
+      { text: "old", part1: "1", confident: true, constantsDiffer: false },
+      { text: "new", part2: "2", confident: true, constantsDiffer: false },
+    ];
+    const { examples, added } = mergeExamples([], found, read, new Set([exampleHash("old")]));
+    expect(added).toBe(1);
+    expect(examples.map((e) => e.text)).toEqual(["new"]);
   });
 });
 
