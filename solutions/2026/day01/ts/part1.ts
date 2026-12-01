@@ -1,5 +1,3 @@
-import { arg, example } from "./aoc";
-
 export function solve(input: string): number | string | bigint {
   const lines = input
     .trimEnd()
@@ -15,7 +13,7 @@ export function solve(input: string): number | string | bigint {
     }
   }
 
-  const sorted = [...counts.entries()].toSorted((a, b) => a[1] < b[1]);
+  const sorted = [...counts.entries()].toSorted((a, b) => b[1] - a[1]);
 
   return sorted[0][0] * sorted[1][0] * sorted[2][0];
 }

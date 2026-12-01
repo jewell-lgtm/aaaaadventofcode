@@ -15,9 +15,7 @@ export function solve(input: string): number | string | bigint {
     }
   }
 
-  const sorted = [...counts.entries()].toSorted((a, b) => a[1] > b[1]);
-
-  console.log(sorted);
+  const sorted = [...counts.entries()].toSorted((a, b) => a[1] - b[1]);
 
   return sorted[0][0] * sorted[1][0] * sorted[2][0];
 }
