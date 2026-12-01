@@ -767,9 +767,15 @@ function M.setup(opts)
   vim.api.nvim_create_autocmd('BufWritePost', {
     group = group,
     pattern = M.config.root .. '/solutions/*',
-    callback = function()
-      if state.watch then
-        M.inline_test(vim.api.nvim_get_current_buf())
+    callback = function(ev)
+      if not state.watch then return end
+      if not vim.endswith(ev.file, 'examples.toml') then
+        return M.inline_test(ev.buf)
+      end
+      -- edited the examples: retest the solution files you have open, where the results show
+      for _, f in pairs(state.info and state.info.solution or {}) do
+        local b = vim.fn.bufnr(f)
+        if b ~= -1 and vim.api.nvim_buf_is_loaded(b) then M.inline_test(b) end
       end
     end,
   })
