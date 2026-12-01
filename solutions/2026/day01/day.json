@@ -28,5 +28,8 @@
   "startedAt": "2026-12-01T06:21:04.604Z",
   "title": "Dusty Shed",
   "langReason": "chosen by you",
-  "lang": "python"
+  "lang": "haskell",
+  "examplesSeen": [
+    "7c651646822a"
+  ]
 }
