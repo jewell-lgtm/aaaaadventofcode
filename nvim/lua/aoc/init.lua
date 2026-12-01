@@ -690,7 +690,27 @@ function M.inline_test(buf)
     end
   end, { cwd = vim.fs.dirname(file), silent = true, on_error = function(msg)
     pending[buf] = nil
+    if not vim.api.nvim_buf_is_valid(buf) then return end
     show(buf, line, '✗ ' .. (vim.split(msg, '\n')[1] or 'error'):sub(1, 100), 'DiagnosticError')
+    -- compiler errors: each `File.ext:LINE:COL: …` block becomes a diagnostic on that line (else on solve)
+    local name, diags = vim.fs.basename(file), {}
+    local cur
+    for _, l in ipairs(vim.split(msg, '\n')) do
+      local f, ln, col = l:match '^([%w_%-%.]+):(%d+):(%d+):'
+      if f == name then
+        cur = { lnum = tonumber(ln) - 1, col = tonumber(col) - 1, severity = vim.diagnostic.severity.ERROR, source = 'aoc', message = l }
+        table.insert(diags, cur)
+      elseif cur then
+        cur.message = cur.message .. '\n' .. l
+      end
+    end
+    if #diags == 0 then
+      diags = { { lnum = line, col = 0, severity = vim.diagnostic.severity.ERROR, source = 'aoc', message = msg } }
+    end
+    vim.diagnostic.set(ns, buf, diags, { virtual_text = false })
+    if M.config.popup_on_save and vim.api.nvim_get_current_buf() == buf then
+      float(vim.split(vim.trim(msg), '\n'), '✗ build failed', 'DiagnosticError', { focus = false })
+    end
   end })
 end
 
