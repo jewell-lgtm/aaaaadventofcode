@@ -61,8 +61,9 @@ export async function syncPuzzle(t: Target, refresh = false): Promise<void> {
   const hashes = found.map((f) => exampleHash(f.text));
   // Days from before examplesSeen existed: whatever's in examples.toml now is what you kept.
   const seen = new Set(state.examplesSeen ?? (existsSync(examplesFile(t.year, t.day)) ? hashes : []));
+  const existing = loadExamples(t.year, t.day);
   const { examples, added } = mergeExamples(
-    loadExamples(t.year, t.day),
+    existing,
     found,
     (e) => {
       try {
@@ -75,7 +76,8 @@ export async function syncPuzzle(t: Target, refresh = false): Promise<void> {
   );
   state.examplesSeen = [...new Set([...seen, ...hashes])];
   saveDay(state);
-  saveExamples(t.year, t.day, examples);
+  // Rewriting drops your comments (e.g. commented-out examples): only write when something changed.
+  if (!existsSync(examplesFile(t.year, t.day)) || JSON.stringify(examples) !== JSON.stringify(existing)) saveExamples(t.year, t.day, examples);
   if (added) say(c.dim(`✦ ${added} example(s) → examples.toml`));
   if (found.some((f) => !f.confident)) warn("some examples were extracted with low confidence. Check examples.toml before trusting `aoc test`.");
   if (found.some((f) => f.constantsDiffer)) warn('the example uses different constants than the real input. Add `args = { size = 7 }` to the example in examples.toml and read it with arg("size", 71).');
