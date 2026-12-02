@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "day": 2,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "3958",
+          "verdict": "correct",
+          "at": "2026-12-02T05:33:42.185Z"
+        }
+      ],
+      "answer": "3958",
+      "solvedAt": "2026-12-02T05:33:42.185Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-12-02T05:14:26.163Z",
+  "title": "Fulminating Farmland",
+  "examplesSeen": [
+    "ad068cfd2b00"
+  ],
+  "langReason": "chosen by you",
+  "lang": "ts"
+}
