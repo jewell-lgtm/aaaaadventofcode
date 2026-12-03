@@ -14,7 +14,15 @@
       "solvedAt": "2026-12-03T05:46:41.530Z"
     },
     "2": {
-      "submissions": []
+      "submissions": [
+        {
+          "answer": "1525",
+          "verdict": "correct",
+          "at": "2026-12-03T06:34:15.600Z"
+        }
+      ],
+      "answer": "1525",
+      "solvedAt": "2026-12-03T06:34:15.600Z"
     }
   },
   "startedAt": "2026-12-03T05:19:04.618Z",
