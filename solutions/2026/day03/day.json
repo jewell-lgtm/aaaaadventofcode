@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "day": 3,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "345",
+          "verdict": "correct",
+          "at": "2026-12-03T05:46:41.530Z"
+        }
+      ],
+      "answer": "345",
+      "solvedAt": "2026-12-03T05:46:41.530Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-12-03T05:19:04.618Z",
+  "title": "Foggy Forest",
+  "examplesSeen": [
+    "fbfc1dbc32bc"
+  ],
+  "langReason": "chosen by you",
+  "lang": "python"
+}
