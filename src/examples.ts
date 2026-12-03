@@ -10,6 +10,7 @@ import { dayDir, type Part } from "./store";
  *   part2 = ""
  *   args = { steps = 6 }         # → AOC_ARGS for example-specific constants
  *   auto = true                  # extracted by aoc; false once you've checked it
+ *   only = true                  # run just the examples marked only (like it.only)
  */
 export interface Example {
   input?: string;
@@ -18,6 +19,7 @@ export interface Example {
   part2?: string;
   args?: Record<string, unknown>;
   auto?: boolean;
+  only?: boolean;
 }
 
 export const examplesFile = (y: number, d: number) => join(dayDir(y, d), "examples.toml");
@@ -64,6 +66,7 @@ export const EXAMPLES_HEADER = `# Tests for \`:Aoc test\`. Filled from the puzzl
 # part2 = "36"                      # expected answer for part 2 ("" = don't check part 2)
 # args = { size = 7, steps = 12 }   # constants that differ in the example: read with arg("size", 71)
 # auto = false                      # true = extracted by aoc; set false once you've checked it
+# only = true                       # run only the examples marked this way (like it.only); remove when done
 #
 # Add one from the clipboard instead:  pbpaste | aoc ex add p2 36
 
@@ -89,6 +92,7 @@ export function serializeExamples(examples: Example[]): string {
         lines.push(`part1 = ${str(e.part1 ?? "")}`, `part2 = ${str(e.part2 ?? "")}`);
         if (e.args && Object.keys(e.args).length) lines.push(`args = ${inlineTable(e.args)}`);
         if (e.auto !== undefined) lines.push(`auto = ${e.auto}`);
+        if (e.only) lines.push("only = true");
         return lines.join("\n");
       })
       .join("\n\n") +

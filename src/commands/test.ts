@@ -26,11 +26,16 @@ export interface ExampleOutcome {
 }
 
 /** Runs examples that have an expected value for the part. Returns null when there are none. */
-export async function test(s: Session, opts: { quiet?: boolean } = {}): Promise<ExampleOutcome[] | null> {
+export async function test(s: Session, opts: { quiet?: boolean; ignoreOnly?: boolean } = {}): Promise<ExampleOutcome[] | null> {
   const { t, part } = s;
-  const cases = loadExamples(t.year, t.day)
+  let cases = loadExamples(t.year, t.day)
     .map((ex, i) => ({ ex, i: i + 1, want: expected(ex, part) }))
     .filter((x) => x.want !== undefined);
+  if (!opts.ignoreOnly && cases.some((x) => x.ex.only)) {
+    const all = cases.length;
+    cases = cases.filter((x) => x.ex.only);
+    if (!opts.quiet) say(c.yellow(`only = true: running ${cases.length} of ${all} example(s)`));
+  }
   if (!cases.length) return null;
 
   const r = await prepared(s);

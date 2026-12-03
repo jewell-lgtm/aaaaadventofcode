@@ -37,7 +37,7 @@ async function commit(s: Session) {
 export async function submitCommand(s: Session, args: Args) {
   const { t, part } = s;
 
-  const examples = await test(s, { quiet: true });
+  const examples = await test(s, { quiet: true, ignoreOnly: true }); // the safety check runs every example
   const failing = examples?.filter((e) => !e.pass) ?? [];
   if (failing.length && !args.force) {
     throw new SubmitError(`${failing.length} example(s) failing (${failing.map((f) => `#${f.index}: want ${f.expected} got ${f.answer ?? "error"}`).join(", ")}). aoc submit -f to send anyway.`);
