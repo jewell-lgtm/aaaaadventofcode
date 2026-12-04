@@ -1,0 +1,37 @@
+{
+  "year": 2026,
+  "day": 4,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "7267",
+          "verdict": "low",
+          "at": "2026-12-04T20:04:39.590Z",
+          "waitUntil": "2026-12-04T20:05:39.590Z"
+        }
+      ],
+      "answer": "8117",
+      "solvedAt": "2026-12-04T20:28:46.505Z"
+    },
+    "2": {
+      "submissions": [
+        {
+          "answer": "1898",
+          "verdict": "correct",
+          "at": "2026-12-04T20:37:22.422Z"
+        }
+      ],
+      "answer": "1898",
+      "solvedAt": "2026-12-04T20:37:22.422Z"
+    }
+  },
+  "startedAt": "2026-12-04T08:58:30.196Z",
+  "langReason": "chosen by you",
+  "lang": "python",
+  "title": "Perilous Pier",
+  "examplesSeen": [
+    "cbbd60ff322e",
+    "dea11faa8a11"
+  ]
+}
