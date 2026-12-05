@@ -46,7 +46,7 @@ end, {
       return vim.tbl_filter(function(s) return vim.startswith(s, lead) end, vim.tbl_keys(subs))
     end
     if words[2] == 'lang' then
-      return vim.tbl_filter(function(s) return vim.startswith(s, lead) end, { 'repick', 'ts', 'python', 'rust', 'go', 'haskell', 'kotlin', 'ocaml', 'elixir' })
+      return vim.tbl_filter(function(s) return vim.startswith(s, lead) end, vim.list_extend({ 'repick' }, vim.tbl_map(function(d) return vim.fs.basename(d) end, vim.fn.glob(aoc().config.root .. '/langs/*', false, true))))
     end
     if vim.tbl_contains({ 'test', 'run', 'submit' }, words[2]) then
       return { 'p1', 'p2' }
