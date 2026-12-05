@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "day": 5,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "26346",
+          "verdict": "correct",
+          "at": "2026-12-05T14:41:05.890Z"
+        }
+      ],
+      "answer": "26346",
+      "solvedAt": "2026-12-05T14:41:05.890Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-12-05T07:40:10.075Z",
+  "title": "Rhythmic Factory",
+  "examplesSeen": [
+    "edc7785ae581"
+  ],
+  "langReason": "chosen by you",
+  "lang": "ts"
+}
