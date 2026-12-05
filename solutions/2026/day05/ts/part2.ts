@@ -1,7 +1,107 @@
 import { arg, example } from "./aoc";
 
 export function solve(input: string): number | string | bigint {
-  const lines = input.trimEnd().split("\n");
+  const buttons = input
+    .trimEnd()
+    .split("\n")[0]
+    .split(" ")
+    .map((it) => parseButton(it));
 
-  return 0;
+  let seen = new Set<number>();
+  let searchSpace: number[] = [0];
+
+  while (searchSpace.length > 0) {
+    const start = searchSpace.pop()!;
+    if (seen.has(start)) continue;
+
+    for (const button of buttons) {
+      const end = button.op(start);
+      if (end > 9999) continue;
+      if (seen.has(end)) continue;
+
+      searchSpace.push(end);
+    }
+
+    seen.add(start);
+  }
+  return [...seen].reduce((a, b) => a + b);
+}
+
+type Button = {
+  opCode: string;
+  op: (input: number) => number;
+};
+
+function parseButton(input: string): Button {
+  if (/^\[\d+\]$/.test(input)) {
+    const d = Number(input.slice(1, -1));
+    return {
+      opCode: input,
+      op: (input) => {
+        if (input == 0) {
+          return d;
+        } else {
+          return Number(`${input}${d}`);
+        }
+      },
+    };
+  }
+
+  if (/^\[\*\d+\]$/.test(input)) {
+    const d = Number(input.slice(2, -1));
+    return {
+      opCode: input,
+      op: (input) => d * input,
+    };
+  }
+
+  if (/^\[\/\d+\]$/.test(input)) {
+    const d = Number(input.slice(2, -1));
+    return {
+      opCode: input,
+      op: (input) => {
+        if (d == 0) {
+          throw new Error("divide by zero");
+        }
+        return Math.floor(input / d);
+      },
+    };
+  }
+
+  if (/^\[\d->\d\]$/.test(input)) {
+    const replace: string = input.slice(1, input.indexOf("-"));
+    const replaceWith: string = input.slice(input.indexOf(">") + 1, -1);
+    return {
+      opCode: input,
+      op: (input) => {
+        const str = `${input}`;
+        const out = str.replaceAll(replace, replaceWith);
+        return Number(out);
+      },
+    };
+  }
+
+  if (/^\[oct\]$/.test(input)) {
+    return {
+      opCode: input,
+      op: (input) => {
+        return Number(input.toString(8));
+      },
+    };
+  }
+
+  if (/^\[bksp\]$/.test(input)) {
+    return {
+      opCode: input,
+      op: (input) => {
+        if (input == 0) {
+          return 0;
+        }
+        const str = `${input}`;
+        return Number(str.slice(0, -1));
+      },
+    };
+  }
+
+  throw new Error("unrecognised input" + input);
 }
