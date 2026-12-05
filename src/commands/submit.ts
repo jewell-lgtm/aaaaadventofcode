@@ -28,10 +28,13 @@ async function commit(s: Session) {
   const r = git("commit", "-m", msg, "--", relative(ROOT, dir));
   if (r.exitCode !== 0) return warn(`git commit failed: ${r.stderr.toString().trim() || r.stdout.toString().trim()}`);
   say(c.dim(`git: ${msg}`));
-  if (api.env("AOC_PUSH") === "1") {
-    const p = git("push");
-    if (p.exitCode !== 0) warn(`git push failed: ${p.stderr.toString().trim()}`);
-  }
+  if (api.env("AOC_PUSH") === "0") return;
+  // never ship puzzle text or inputs: refuse to push if any are tracked
+  const leaked = git("ls-files").stdout.toString().split("\n").filter((f) => /(^|\/)(input\.txt|puzzle\.(md|html)|examples\.toml)$/.test(f));
+  if (leaked.length) return warn(`not pushing, puzzle files tracked: ${leaked.join(", ")}`);
+  const p = git("push");
+  if (p.exitCode !== 0) return warn(`git push failed: ${p.stderr.toString().trim()}`);
+  say(c.dim("git: pushed"));
 }
 
 export async function submitCommand(s: Session, args: Args) {

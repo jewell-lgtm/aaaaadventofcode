@@ -25,7 +25,7 @@ cp .env.example .env             # AOC_SESSION=<session cookie from adventofcode
 | `AOC_SESSION` | adventofcode.com `session` cookie |
 | `AOC_USER_AGENT` | sent to AoC; their automation guidelines ask for contact info |
 | `OPENROUTER_API_KEY` | JEV language picks (or keychain `openrouter-api-key`); without it, a random unused language |
-| `AOC_PUSH=1` | push after the auto-commit on a correct answer |
+| `AOC_PUSH=0` | don't push after the auto-commit on a correct answer (pushes by default) |
 | `AOC_LANG` | default language override |
 
 ## Daily loop
