@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "day": 6,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "1365",
+          "verdict": "correct",
+          "at": "2026-12-06T07:36:56.282Z"
+        }
+      ],
+      "answer": "1365",
+      "solvedAt": "2026-12-06T07:36:56.282Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-12-06T06:38:22.174Z",
+  "title": "Obscured Airfield",
+  "examplesSeen": [
+    "db2f2aab2092"
+  ],
+  "langReason": "chosen by you",
+  "lang": "ts"
+}
