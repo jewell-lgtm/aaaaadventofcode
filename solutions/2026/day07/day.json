@@ -1,0 +1,21 @@
+{
+  "year": 2026,
+  "day": 7,
+  "parts": {
+    "1": {
+      "submissions": [],
+      "answer": "11342,15364",
+      "solvedAt": "2026-12-08T09:48:37.206Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "langReason": "chosen by you",
+  "lang": "kotlin",
+  "startedAt": "2026-12-07T08:21:05.706Z",
+  "title": "Lava Flows",
+  "examplesSeen": [
+    "9f2f99ec6a82"
+  ]
+}
