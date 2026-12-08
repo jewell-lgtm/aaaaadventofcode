@@ -54,19 +54,12 @@ export async function test(s: Session, opts: { quiet?: boolean; ignoreOnly?: boo
   return outcomes;
 }
 
-export async function testCommand(s: Session, opts: { fallbackToReal?: boolean } = {}) {
+export async function testCommand(s: Session) {
   say(c.dim(`${s.t.year} day ${s.t.day} · part ${s.part} · ${s.lang.name}`));
   const outcomes = await test(s);
-  if (!outcomes && opts.fallbackToReal) {
-    say(c.yellow(`No part ${s.part} examples with expected answers yet, running real input.`));
-    return runCommand(s);
-  }
   if (!outcomes) {
-    result(
-      { ...s.t, part: s.part, lang: s.lang.id, examples: [] },
-      c.yellow(`No examples with an expected part ${s.part} answer. Add one: aoc ex add p${s.part} <expected>  (or edit examples.toml)`),
-    );
-    return;
+    say(c.yellow(`No part ${s.part} examples with expected answers, running real input.`));
+    return runCommand(s);
   }
   const passed = outcomes.filter((o) => o.pass).length;
   result(

@@ -54,7 +54,7 @@ async function main(argv: string[]) {
     case "start": {
       const t = resolve(args, now);
       await start(t, args);
-      return testCommand(await session(t, args), { fallbackToReal: true });
+      return testCommand(await session(t, args));
     }
     case "info": {
       const t = resolve(args, now);

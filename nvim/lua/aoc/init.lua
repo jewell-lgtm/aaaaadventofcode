@@ -400,25 +400,27 @@ local function render_test(r, opts)
   float(lines, (r.pass and '✓ ' or '✗ ') .. title, r.pass and 'DiagnosticOk' or 'DiagnosticError', opts)
 end
 
+--- A real-input result (`aoc run`, or `aoc test` on a part with no examples).
+local function render_run(r, opts)
+  local lines = {}
+  log_lines(r.log, lines)
+  local verdict = r.match == true and '✓ matches accepted answer' or r.match == false and ('✗ accepted answer is ' .. r.accepted) or 'unsubmitted, :Aoc submit'
+  table.insert(lines, 1, ('⭐ %s   %s   %s'):format(r.answer or ('exit ' .. r.code), ms(r.ms or 0), verdict))
+  vim.fn.setreg('+', r.answer or '')
+  float(lines, ('%d/%d part %d · input.txt'):format(r.year, r.day, r.part), (r.match == false or r.ok == false) and 'DiagnosticError' or nil, opts)
+end
+
 function M.test(fargs)
   M.cli(vim.list_extend({ 'test' }, fargs or {}), function(r)
-    if not r.examples or #r.examples == 0 then
-      notify(('No part %d examples with expected answers. Edit examples.toml (:Aoc examples)'):format(r.part), vim.log.levels.WARN)
-      return
+    if not r.examples then
+      return render_run(r) -- no examples for this part: the CLI ran the real input
     end
     render_test(r)
   end)
 end
 
 function M.run(fargs)
-  M.cli(vim.list_extend({ 'run' }, fargs or {}), function(r)
-    local lines = {}
-    log_lines(r.log, lines)
-    local verdict = r.match == true and '✓ matches accepted answer' or r.match == false and ('✗ accepted answer is ' .. r.accepted) or 'unsubmitted, :Aoc submit'
-    table.insert(lines, 1, ('⭐ %s   %s   %s'):format(r.answer or ('exit ' .. r.code), ms(r.ms or 0), verdict))
-    vim.fn.setreg('+', r.answer or '')
-    float(lines, ('%d/%d part %d · input.txt'):format(r.year, r.day, r.part), r.match == false and 'DiagnosticError' or nil)
-  end)
+  M.cli(vim.list_extend({ 'run' }, fargs or {}), function(r) render_run(r) end)
 end
 
 function M.submit(fargs)
@@ -662,9 +664,17 @@ function M.inline_test(buf)
     if not vim.api.nvim_buf_is_valid(buf) then return end
     line = anchor_line(buf, r.part or part)
     local diags = {}
-    if not r.examples or #r.examples == 0 then
-      show(buf, line, ('· no part %d examples with answers (:Aoc examples)'):format(r.part or part), 'Comment')
-      vim.diagnostic.set(ns, buf, {})
+    if not r.examples then -- no examples for this part: the CLI ran the real input
+      local log = vim.trim(r.log or '')
+      if r.ok == false then
+        show(buf, line, ('✗ real input: exit %s'):format(r.code), 'DiagnosticError')
+      else
+        show(buf, line, ('⭐ real input: %s%s'):format(r.answer, r.match == true and '  ✓' or r.match == false and '  ✗ wrong' or ''), r.match == false and 'DiagnosticError' or 'DiagnosticInfo')
+      end
+      vim.diagnostic.set(ns, buf, log ~= '' and { { lnum = line, col = 0, severity = r.ok == false and vim.diagnostic.severity.ERROR or vim.diagnostic.severity.HINT, source = 'aoc', message = 'input.txt:\n' .. log } } or {}, { virtual_text = false })
+      if M.config.popup_on_save and vim.api.nvim_get_current_buf() == buf then
+        render_run(r, { focus = false })
+      end
       return
     end
     local passed, first_fail = 0, nil
