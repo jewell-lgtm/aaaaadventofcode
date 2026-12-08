@@ -15,6 +15,17 @@ M.config = {
 
 local state = { info = nil, running = false, watch = false, tabs = {}, tabkey = nil, mode = nil }
 
+--- day.json's mtime: when it changes (a submit, `aoc puzzle -f` in a shell), the cached info is stale.
+local function day_json_mtime(i)
+  local st = i and vim.uv.fs_stat(('%s/solutions/%d/day%02d/day.json'):format(M.config.root, i.year, i.day))
+  return st and (st.mtime.sec .. '.' .. st.mtime.nsec) or nil
+end
+
+local function set_info(info)
+  state.info = info
+  state.info_mtime = day_json_mtime(info)
+end
+
 -- ── helpers ────────────────────────────────────────────────────────────────
 
 local function notify(msg, level)
@@ -339,7 +350,7 @@ end
 --- :Aoc [target]: start/resume a day. Coding tab first (Tab/S-Tab switch), reading tab on top if you haven't started.
 function M.open(fargs)
   M.cli(vim.list_extend({ 'info' }, fargs or {}), function(info)
-    state.info = info
+    set_info(info)
     local mode = M.config.open_mode
     if mode == 'auto' then
       mode = started(info) and 'code' or 'read'
@@ -358,7 +369,7 @@ end
 --- Refresh cached info for the statusline (silent).
 function M.refresh()
   M.cli({ 'info' }, function(info)
-    state.info = info
+    set_info(info)
     vim.cmd.redrawstatus()
   end, { silent = true })
 end
@@ -439,7 +450,7 @@ function M.submit(fargs)
           if s.part == 1 then
             -- Part 2 is unlocked: refetch, re-read info (part, solution file), show the puzzle.
             M.cli({ 'info' }, function(info)
-              state.info = info
+              set_info(info)
               local code = state.tabs.code
               local win = valid(code) and tiled(code)[1]
               if win then
@@ -838,7 +849,8 @@ function M.setup(opts)
     callback = function()
       local i = state.info
       local here = vim.fn.expand '%:p'
-      if not i or not vim.startswith(here, ('%s/solutions/%d/day%02d'):format(M.config.root, i.year, i.day)) then
+      local elsewhere = not i or not vim.startswith(here, ('%s/solutions/%d/day%02d'):format(M.config.root, i.year, i.day))
+      if elsewhere or day_json_mtime(i) ~= state.info_mtime then
         M.refresh()
       end
     end,
