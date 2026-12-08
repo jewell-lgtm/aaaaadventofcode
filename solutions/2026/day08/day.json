@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "day": 8,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "hfdwnrcnqcdwnqhf",
+          "verdict": "correct",
+          "at": "2026-12-08T07:09:33.881Z"
+        }
+      ],
+      "answer": "hfdwnrcnqcdwnqhf",
+      "solvedAt": "2026-12-08T07:09:33.881Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-12-08T06:55:20.694Z",
+  "title": "Word Pass",
+  "examplesSeen": [
+    "9f6dd68f14d3"
+  ],
+  "langReason": "chosen by you",
+  "lang": "ts"
+}
