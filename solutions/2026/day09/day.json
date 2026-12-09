@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "day": 9,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "7958330233",
+          "verdict": "correct",
+          "at": "2026-12-09T07:15:48.686Z"
+        }
+      ],
+      "answer": "7958330233",
+      "solvedAt": "2026-12-09T07:15:48.686Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-12-09T06:15:15.419Z",
+  "title": "Peaceful Parlor",
+  "examplesSeen": [
+    "e60e78a10e04"
+  ],
+  "langReason": "chosen by you",
+  "lang": "python"
+}
