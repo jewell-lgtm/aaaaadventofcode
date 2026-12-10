@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "day": 10,
+  "parts": {
+    "1": {
+      "submissions": [
+        {
+          "answer": "43687987200",
+          "verdict": "correct",
+          "at": "2026-12-10T11:52:37.614Z"
+        }
+      ],
+      "answer": "43687987200",
+      "solvedAt": "2026-12-10T11:52:37.614Z"
+    },
+    "2": {
+      "submissions": []
+    }
+  },
+  "startedAt": "2026-12-10T08:11:24.903Z",
+  "title": "Icy Expanse",
+  "examplesSeen": [
+    "4cbde4ff3d5d"
+  ],
+  "langReason": "chosen by you",
+  "lang": "python"
+}
