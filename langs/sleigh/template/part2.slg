@@ -1,0 +1,6 @@
+# {{year}} day {{day}}. `test` lines run before main; example() and arg("size", 71) come from the harness.
+
+fn main(input) {
+  rows = input |> lines
+  0
+}

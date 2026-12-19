@@ -1,0 +1,9 @@
+# 2020 day 1: the two entries that sum to 2020, multiplied.
+# A set makes "is the partner there?" a lookup, and `first` stops the comprehension's answer at one.
+
+fn main(input) {
+  seen = input |> ints |> set
+  [n * (2020 - n) for n in seen if (2020 - n) in seen] |> first
+}
+
+test main("1721\n979\n366\n299\n675\n1456") == 514579

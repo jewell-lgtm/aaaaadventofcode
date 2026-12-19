@@ -1,0 +1,9 @@
+# 2020 day 1 part 2: three entries that sum to 2020, multiplied.
+# Pick two, look the third up in the set.
+
+fn main(input) {
+  seen = input |> ints |> set
+  [a * b * (2020 - a - b) for a in seen for b in seen if a < b if (2020 - a - b) in seen] |> first
+}
+
+test main("1721\n979\n366\n299\n675\n1456") == 241861950
