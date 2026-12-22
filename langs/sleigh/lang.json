@@ -1,7 +1,7 @@
 {
   "name": "Sleigh",
   "aliases": ["slg"],
-  "criteria": "Home-grown puzzle language: one-line string-pattern parsing with typed captures, pipelines, comprehensions, sum types with overloaded operators, memo fns, big ints, cycle-skipping iterate, and tests beside the code. Good for parse-heavy and number puzzles; no grids, search built-ins or mutable state yet, and it's a slow tree-walker.",
+  "criteria": "Home-grown puzzle language: one-line string-pattern parsing with typed captures, pipelines, comprehensions, sum types with overloaded operators, memo fns, big ints and exact fractions, cycle-skipping iterate, grids as maps with tuple vectors, built-in bfs/dijkstra/astar/floodfill/toposort, heaps, var and loops when wanted, and tests beside the code. Good for parse-heavy, search, number-theory and exact-arithmetic puzzles; it's a slow tree-walker, so not for tight loops over millions of cells.",
   "solution": { "1": "part1.slg", "2": "part2.slg" },
   "run": "sleigh part$AOC_PART.slg -"
 }
