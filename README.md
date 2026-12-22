@@ -4,7 +4,7 @@
          ★
         /.\
        /..'\      a polyglot Advent of Code harness
-       /'.'\      32 languages · all in Docker · zero flags
+       /'.'\      33 languages · all in Docker · zero flags
       /.''.'\
      ^^^[_]^^^
 ```
@@ -53,7 +53,7 @@ The part defaults to the first unsolved one. Since 2025, AoC has 12 days. Older 
 
 ## Languages
 
-`aoc langs` lists the bank: ts, python, haskell, java, kotlin, scala, clojure, csharp, fsharp, go, rust, swift, c, cpp, zig, d, ocaml, elixir, erlang, gleam, racket, common-lisp, ruby, perl, lua, julia, php, dart, crystal, nim, plus the specialists r and octave.
+`aoc langs` lists the bank: ts, python, haskell, java, kotlin, scala, clojure, csharp, fsharp, go, rust, swift, c, cpp, zig, d, ocaml, elixir, erlang, gleam, racket, common-lisp, ruby, perl, lua, julia, php, dart, crystal, nim, plus the specialists r and octave, and the home-grown [sleigh](https://github.com/jewell-lgtm/sleigh).
 
 - **JEV** (OpenRouter `systemone`) reads the puzzle and picks from the bank. Languages used on the previous 3 days are left out, it prefers languages you haven't used this year, and specialists only win on a strong fit.
 - Override with `--lang rust`, `AOC_LANG=rust`, or `LANG=kotlin aoc` (`LANG` only counts when it names a bank language, since it's normally your locale).
