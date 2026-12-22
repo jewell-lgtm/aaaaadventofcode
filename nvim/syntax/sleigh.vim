@@ -19,7 +19,7 @@ syn keyword sleighBuiltin num den floor ceil round get counts windows chunks tra
 syn keyword sleighBuiltin minBy maxBy groupBy sign pow sqrt digits startsWith endsWith indexOf unique takeWhile
 syn keyword sleighBuiltin dropWhile slice repeat upper lower isDigit isAlpha isUpper isLower ord chr manhattan
 syn keyword sleighBuiltin heap push pop shift matches md5 merge cycle inverse primes isPrime factorize divisors
-syn keyword sleighBuiltin scan flatMap put tuple
+syn keyword sleighBuiltin scan flatMap put tuple fail
 " the prelude (src/prelude.slg)
 syn keyword sleighBuiltin pairs sumBy grid dims neighbors4 neighbors8 findAll locate showGrid turnLeft turnRight
 syn keyword sleighBuiltin bfs bfsFrom path floodfill components dfs toposort dijkstra cheapestPath astar bisect crt
